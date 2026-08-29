@@ -1,0 +1,6 @@
+{
+  "name": "Connecting Hearts Initiative",
+  "description": "Official website for Connecting Hearts of Women for Positive Change Initiative (CHI) and Blooming Dames Centre — empowering women and girls through faith, dignity, rehabilitation, and sustainable livelihoods.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
