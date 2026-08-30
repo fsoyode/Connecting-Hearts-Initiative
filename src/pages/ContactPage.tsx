@@ -124,10 +124,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
       {/* =========================================================================
           CONTACT FORM & INFO SECTION
          ========================================================================= */}
-      <section id="contact-form-section" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fcfbfe] via-[#f7f3fc] to-[#fcfbfe]">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <section id="contact-form-section" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fcfaff] via-[#f5ebfc] to-[#f9f2fe] relative overflow-hidden">
+        <div className="absolute top-20 -left-20 w-80 h-80 bg-purple-300/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-20 -right-20 w-80 h-80 bg-pink-300/20 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start z-10">
           {/* Left Column: Interactive Contact Form */}
-          <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-white border border-purple-100 shadow-xl shadow-purple-900/5">
+          <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-white/95 backdrop-blur-sm border-2 border-purple-100/90 shadow-2xl shadow-purple-900/10 relative overflow-hidden">
+            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500" />
             <div className="mb-6 space-y-2">
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
                 Send Us a Message
@@ -140,9 +144,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
             {isSuccess ? (
               <div
                 id="contact-success-state"
-                className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-4 text-center animate-fadeIn"
+                className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-4 text-center animate-fadeIn shadow-sm"
               >
-                <div className="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center mx-auto text-emerald-700">
+                <div className="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center mx-auto text-emerald-700 shadow-sm">
                   <CheckCircle2 className="w-9 h-9" />
                 </div>
                 <h3 className="font-display font-bold text-2xl text-slate-900">
@@ -154,7 +158,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
                 <div className="pt-2">
                   <button
                     onClick={handleReset}
-                    className="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-emerald-600 hover:bg-emerald-700 transition-colors shadow-sm cursor-pointer"
+                    className="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-emerald-700 hover:bg-emerald-800 transition-colors shadow-md cursor-pointer"
                   >
                     Send Another Message
                   </button>
@@ -309,7 +313,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
                   id="contact-submit-btn"
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 px-6 rounded-xl font-bold text-white text-base bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:from-purple-500 hover:via-pink-500 hover:to-amber-400 shadow-md transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
+                  className="w-full py-4 px-6 rounded-xl font-bold text-white text-base bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:from-purple-500 hover:via-pink-500 hover:to-amber-400 shadow-xl shadow-purple-900/20 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isSubmitting ? 'Transmitting Message...' : 'Send Message'}</span>
@@ -321,32 +325,33 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
           {/* Right Column: Physical & Telephony Details */}
           <div className="lg:col-span-5 space-y-6">
             {/* Headquarters / Centre Info Card */}
-            <div className="p-8 rounded-3xl bg-white border border-purple-100 shadow-sm space-y-6">
+            <div className="p-8 rounded-3xl bg-white border-2 border-purple-200/90 shadow-xl shadow-purple-900/5 space-y-6 relative overflow-hidden">
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-purple-600 to-pink-500" />
               <h3 className="font-display font-bold text-xl text-slate-900 tracking-tight border-b border-slate-100 pb-3">
                 Official Headquarters
               </h3>
 
               <div className="space-y-4 text-sm text-slate-700">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-purple-100 border border-purple-200 flex items-center justify-center text-purple-700 shrink-0 mt-0.5">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-slate-900">{CONTACT_INFO.centreName}</h4>
-                    <p className="text-slate-600 mt-0.5">{CONTACT_INFO.address}</p>
+                    <h4 className="font-bold text-slate-900">{CONTACT_INFO.centreName}</h4>
+                    <p className="text-slate-600 mt-0.5 font-light">{CONTACT_INFO.address}</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-purple-100 border border-purple-200 flex items-center justify-center text-purple-700 shrink-0 mt-0.5">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 to-rose-600 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-slate-900">Telephone Inquiries</h4>
+                    <h4 className="font-bold text-slate-900">Telephone Inquiries</h4>
                     <div className="space-y-1 mt-1 font-mono text-xs sm:text-sm">
                       {CONTACT_INFO.phones.map((phone, idx) => (
                         <div key={idx}>
-                          <a href={`tel:${phone}`} className="text-slate-800 hover:text-purple-700 underline block">
+                          <a href={`tel:${phone}`} className="text-slate-800 hover:text-purple-700 underline block font-semibold">
                             {phone} {idx === 0 && <span className="text-[10px] text-purple-600 font-sans font-medium">(Direct / Admin)</span>}
                           </a>
                         </div>
@@ -355,41 +360,42 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-purple-100 border border-purple-200 flex items-center justify-center text-purple-700 shrink-0 mt-0.5">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-slate-900">Email Address</h4>
-                    <a href={`mailto:${CONTACT_INFO.email}`} className="text-purple-700 font-medium hover:text-purple-900 underline text-xs sm:text-sm mt-0.5 block">
+                    <h4 className="font-bold text-slate-900">Email Address</h4>
+                    <a href={`mailto:${CONTACT_INFO.email}`} className="text-purple-700 font-bold hover:text-purple-900 underline text-xs sm:text-sm mt-0.5 block">
                       {CONTACT_INFO.email}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-purple-100 border border-purple-200 flex items-center justify-center text-purple-700 shrink-0 mt-0.5">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-500 to-emerald-600 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md">
                     <Globe className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-slate-900">Official Website</h4>
-                    <p className="text-slate-600 mt-0.5">{CONTACT_INFO.website}</p>
+                    <h4 className="font-bold text-slate-900">Official Website</h4>
+                    <p className="text-slate-600 mt-0.5 font-light">{CONTACT_INFO.website}</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Visit & Consultation Card */}
-            <div className="p-6 rounded-3xl bg-[#fbf9fe] border border-purple-100 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 text-amber-700 font-semibold text-sm">
-                <Clock className="w-4 h-4" />
+            <div className="p-6 rounded-3xl bg-white border-2 border-purple-200/90 shadow-lg space-y-3 relative overflow-hidden">
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-400 to-pink-500" />
+              <div className="flex items-center gap-2 text-amber-800 font-bold text-sm">
+                <Clock className="w-4 h-4 text-amber-600" />
                 <span>Centre Operating Hours</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
                 Monday – Friday: 9:00 AM – 5:00 PM (WAT)<br />
                 Saturday & Sunday: Scheduled Counseling & Community Programs
               </p>
-              <div className="pt-2 border-t border-purple-100 flex items-center gap-2 text-xs text-purple-700 font-medium">
+              <div className="pt-2 border-t border-purple-100 flex items-center gap-2 text-xs text-purple-800 font-semibold">
                 <HeartHandshake className="w-3.5 h-3.5 text-pink-600" />
                 <span>Appointments recommended for personal consultations.</span>
               </div>

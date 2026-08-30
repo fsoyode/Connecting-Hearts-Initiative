@@ -80,16 +80,20 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
       {/* =========================================================================
           VISION & MISSION SECTION
          ========================================================================= */}
-      <section id="vision-mission-section" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fcfbfe] via-[#f7f3fc] to-[#fcfbfe]">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+      <section id="vision-mission-section" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fcfaff] via-[#f5ebfc] to-[#f9f2fe] relative overflow-hidden">
+        <div className="absolute top-1/4 -left-20 w-80 h-80 bg-pink-300/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 -right-20 w-80 h-80 bg-purple-300/20 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 z-10">
           {/* Vision */}
           <div
             id="blooming-vision-card"
-            className="p-8 sm:p-10 rounded-3xl bg-white border border-purple-100 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+            className="p-8 sm:p-10 rounded-3xl bg-white border-2 border-purple-100/90 shadow-xl shadow-purple-900/5 hover:shadow-2xl hover:border-purple-300 transition-all flex flex-col justify-between relative overflow-hidden"
           >
+            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-purple-600 to-indigo-600" />
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-purple-100 border border-purple-200 flex items-center justify-center text-purple-700 mb-6 shadow-sm">
-                <Eye className="w-6 h-6 text-purple-700" />
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white mb-6 shadow-md shadow-purple-600/30">
+                <Eye className="w-7 h-7" />
               </div>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-4">
                 Vision
@@ -98,19 +102,21 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
                 A world where every woman escaping harmful and exploitative circumstances is empowered to reclaim her dignity and thrive in a dignified, sustainable livelihood.
               </p>
             </div>
-            <div className="mt-8 pt-4 border-t border-purple-50 text-xs text-purple-700 font-semibold uppercase tracking-wider">
-              Sanctuary • Healing • Independent Future
+            <div className="mt-8 pt-4 border-t border-purple-100 text-xs text-purple-700 font-bold uppercase tracking-wider flex items-center gap-2">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <span>Sanctuary • Healing • Independent Future</span>
             </div>
           </div>
 
           {/* Mission */}
           <div
             id="blooming-mission-card"
-            className="p-8 sm:p-10 rounded-3xl bg-white border border-pink-100 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+            className="p-8 sm:p-10 rounded-3xl bg-white border-2 border-pink-100/90 shadow-xl shadow-pink-900/5 hover:shadow-2xl hover:border-pink-300 transition-all flex flex-col justify-between relative overflow-hidden"
           >
+            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500" />
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-pink-100 border border-pink-200 flex items-center justify-center text-pink-700 mb-6 shadow-sm">
-                <Target className="w-6 h-6 text-pink-600" />
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-600 flex items-center justify-center text-white mb-6 shadow-md shadow-pink-500/30">
+                <Target className="w-7 h-7" />
               </div>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-4">
                 Mission
@@ -119,8 +125,9 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
                 Our mission is to provide a transformative and structured environment that supports women in overcoming exploitative circumstances and transitioning into safe and dignified career paths through faith-based discipleship, trauma-informed care, mentorship, vocational training, and access to entrepreneurial resources and tools for launching sustainable livelihoods.
               </p>
             </div>
-            <div className="mt-8 pt-4 border-t border-pink-50 text-xs text-pink-700 font-semibold uppercase tracking-wider">
-              Faith-based • Trauma-Informed • Enterprise-Driven
+            <div className="mt-8 pt-4 border-t border-pink-100 text-xs text-pink-700 font-bold uppercase tracking-wider flex items-center gap-2">
+              <Heart className="w-3.5 h-3.5 fill-pink-500 text-pink-500" />
+              <span>Faith-based • Trauma-Informed • Enterprise-Driven</span>
             </div>
           </div>
         </div>
@@ -129,17 +136,17 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
       {/* =========================================================================
           CORE VALUES — "GRACE SEED" ACRONYM
          ========================================================================= */}
-      <section id="values-section" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-y border-purple-50">
+      <section id="values-section" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f9f2fe] via-[#f4e8fa] to-[#fcfaff] border-y border-purple-100">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 border border-purple-200 text-purple-800 text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 border border-purple-200 text-purple-900 text-xs font-semibold uppercase tracking-wider shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>Our Guiding Principles</span>
             </div>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
               Core Values — GRACE SEED
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+            <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-light">
               Every counseling session, training module, and community outreach is rooted in our foundational nine-pillar framework.
             </p>
           </div>
@@ -149,16 +156,16 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
               <div
                 key={idx}
                 id={`val-card-${idx}`}
-                className="p-6 rounded-2xl bg-[#fbf9fe] border border-purple-100 shadow-sm hover:border-purple-300 hover:shadow-md transition-all hover:scale-[1.02] flex items-start gap-4"
+                className="p-6 rounded-3xl bg-white border border-purple-200/80 shadow-md hover:border-purple-400 hover:shadow-xl transition-all hover:scale-[1.02] flex items-start gap-4 group"
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 flex items-center justify-center font-display font-black text-2xl text-white shrink-0 shadow-sm">
+                <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 flex items-center justify-center font-display font-black text-2xl text-white shrink-0 shadow-md shadow-purple-600/30 group-hover:scale-105 transition-transform">
                   {val.letter}
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-lg text-slate-900">
+                  <h3 className="font-display font-bold text-lg text-slate-900 group-hover:text-purple-900 transition-colors">
                     {val.word}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed font-light">
                     {val.desc}
                   </p>
                 </div>
@@ -172,13 +179,14 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
           TRANSFORMATION STORY — BOLA OBI
           Dignified editorial testimonial feature
          ========================================================================= */}
-      <section id="transformation-story-section" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fcfbfe] via-[#faf5fe] to-[#fcfbfe]">
-        <div className="max-w-4xl mx-auto rounded-3xl p-8 sm:p-12 lg:p-14 bg-white border border-pink-100 shadow-xl shadow-purple-900/5 relative overflow-hidden">
-          <Quote className="absolute -top-4 -right-4 w-32 h-32 text-pink-500/5 pointer-events-none" />
+      <section id="transformation-story-section" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fcfaff] via-[#faf2fe] to-[#fcfaff] relative overflow-hidden">
+        <div className="max-w-4xl mx-auto rounded-3xl p-8 sm:p-12 lg:p-14 bg-white/95 backdrop-blur-sm border-2 border-pink-200/90 shadow-2xl shadow-pink-900/10 relative overflow-hidden">
+          <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-400" />
+          <Quote className="absolute -top-4 -right-4 w-32 h-32 text-pink-500/10 pointer-events-none" />
 
           <div className="space-y-6 relative z-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-100 border border-pink-200 text-pink-800 text-xs font-semibold uppercase tracking-wider">
-              <Heart className="w-3.5 h-3.5 text-pink-600" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-100 to-purple-100 border border-pink-200 text-pink-900 text-xs font-semibold uppercase tracking-wider shadow-sm">
+              <Heart className="w-3.5 h-3.5 text-pink-600 fill-pink-500/30" />
               <span>Real Lives Changed</span>
             </div>
 
@@ -186,7 +194,7 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
               A Story of Transformation
             </h2>
 
-            <div className="space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed font-light border-l-2 border-pink-400 pl-4 sm:pl-6 my-6">
+            <div className="space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed font-light border-l-4 border-pink-500 pl-4 sm:pl-6 my-6 bg-pink-50/40 rounded-r-2xl py-3">
               {TRANSFORMATION_STORY.story.map((para, pIdx) => (
                 <p key={pIdx}>{para}</p>
               ))}
@@ -201,7 +209,7 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
                   {TRANSFORMATION_STORY.title}
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-xs text-purple-800 bg-purple-50 px-4 py-2 rounded-full border border-purple-200 font-medium">
+              <div className="inline-flex items-center gap-1.5 text-xs text-purple-900 bg-gradient-to-r from-purple-100 to-pink-100 px-4 py-2 rounded-full border border-purple-200 font-semibold shadow-sm">
                 <span>Blooming Dames Alumna & Beneficiary</span>
               </div>
             </div>
@@ -340,17 +348,17 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
       {/* =========================================================================
           DONATIONS SECTION — INTERACTIVE COPY-TO-CLIPBOARD ACCOUNTS
          ========================================================================= */}
-      <section id="donate" className="py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-purple-100">
+      <section id="donate" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f9f2fe] via-[#f5eafb] to-[#fcfaff] border-t border-purple-100">
         <div className="max-w-4xl mx-auto space-y-10">
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-100 border border-pink-200 text-pink-800 text-xs font-semibold uppercase tracking-wider">
-              <Heart className="w-3.5 h-3.5 text-pink-600" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-100 to-purple-100 border border-pink-200 text-pink-900 text-xs font-semibold uppercase tracking-wider shadow-sm">
+              <Heart className="w-3.5 h-3.5 text-pink-600 fill-pink-500/30" />
               <span>Direct Bank Transfer</span>
             </div>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
               Donations & Banking Details
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+            <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto font-light">
               Your financial contributions directly fund food, vocational equipment, counseling, and medical supplies for the ladies in our care.
             </p>
           </div>
@@ -360,11 +368,12 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
               <div
                 key={idx}
                 id={`bank-account-card-${idx}`}
-                className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-white to-[#fbf9fe] border border-purple-200 shadow-md relative overflow-hidden flex flex-col justify-between"
+                className="p-6 sm:p-8 rounded-3xl bg-white border-2 border-purple-200/90 shadow-xl shadow-purple-900/5 relative overflow-hidden flex flex-col justify-between hover:shadow-2xl transition-all"
               >
+                <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500" />
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-pink-700 bg-pink-50 px-3 py-1 rounded-full border border-pink-200">
+                    <span className="text-xs font-bold uppercase tracking-wider text-purple-900 bg-purple-100/80 px-3.5 py-1 rounded-full border border-purple-200 shadow-sm">
                       {acc.bank}
                     </span>
                     <span className="text-xs text-slate-500 font-mono font-semibold">NGN</span>
@@ -376,10 +385,10 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
                     </h3>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-purple-50/70 border border-purple-100 flex items-center justify-between">
+                  <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-50/80 to-pink-50/60 border border-purple-200 flex items-center justify-between shadow-sm">
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-slate-500 block font-semibold">Account Number</span>
-                      <span className="font-mono font-bold text-xl sm:text-2xl text-purple-900 tracking-wider">
+                      <span className="text-[10px] uppercase tracking-wider text-slate-600 block font-bold">Account Number</span>
+                      <span className="font-mono font-black text-xl sm:text-2xl text-purple-950 tracking-wider">
                         {acc.accountNumber}
                       </span>
                     </div>
@@ -387,7 +396,7 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
                     <button
                       id={`copy-account-${idx}`}
                       onClick={() => handleCopy(acc.accountNumber, acc.bank)}
-                      className="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all active:scale-95 cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition-all active:scale-95 cursor-pointer"
                       aria-label={`Copy ${acc.bank} account number`}
                     >
                       {copiedAccount === acc.accountNumber ? (
@@ -413,22 +422,26 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
           </div>
 
           {/* Contact Details Info Box */}
-          <div className="p-8 rounded-3xl bg-[#fbf9fe] border border-purple-200 shadow-sm space-y-6">
+          <div className="p-8 rounded-3xl bg-white border border-purple-200/90 shadow-lg space-y-6">
             <h3 className="font-display font-bold text-xl text-slate-900 text-center sm:text-left">
               Blooming Dames Centre Contact & Location
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm text-slate-700">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-purple-700 shrink-0 mt-0.5" />
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white shrink-0 shadow-md">
+                  <MapPin className="w-5 h-5" />
+                </div>
                 <div>
                   <strong className="text-slate-900 block font-semibold">{CONTACT_INFO.centreName}</strong>
-                  <p>{CONTACT_INFO.address}</p>
+                  <p className="font-light">{CONTACT_INFO.address}</p>
                 </div>
               </div>
 
               <div className="space-y-2">
                 <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-purple-700 shrink-0" />
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 to-rose-600 flex items-center justify-center text-white shrink-0 shadow-md">
+                    <Phone className="w-5 h-5" />
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {CONTACT_INFO.phones.map((phone, pIdx) => (
                       <a
@@ -443,8 +456,10 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
                 </div>
 
                 <div className="flex items-center gap-3 pt-1">
-                  <Mail className="w-5 h-5 text-purple-700 shrink-0" />
-                  <a href={`mailto:${CONTACT_INFO.papdwi.email}`} className="hover:text-purple-900 underline text-xs sm:text-sm text-slate-800">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-white shrink-0 shadow-md">
+                    <Mail className="w-5 h-5" />
+                  </div>
+                  <a href={`mailto:${CONTACT_INFO.papdwi.email}`} className="hover:text-purple-900 underline text-xs sm:text-sm text-slate-800 font-medium">
                     {CONTACT_INFO.papdwi.email}
                   </a>
                 </div>

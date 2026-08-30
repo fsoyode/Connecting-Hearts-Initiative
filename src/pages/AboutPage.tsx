@@ -38,21 +38,29 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       {/* =========================================================================
           SECTION 1: OUR HISTORY, MISSION & CORE ACTIVITIES
          ========================================================================= */}
-      <section id="history-section" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fcfbfe] via-[#f7f3fc] to-[#fcfbfe]">
-        <div className="max-w-6xl mx-auto space-y-16">
+      <section id="history-section" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fcfaff] via-[#f5ebfc] to-[#f9f2fe] relative overflow-hidden">
+        {/* Decorative ambient color spots */}
+        <div className="absolute top-10 -left-20 w-80 h-80 bg-purple-300/25 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 -right-20 w-80 h-80 bg-pink-300/25 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative max-w-6xl mx-auto space-y-16 z-10">
           {/* History Editorial Block */}
-          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-purple-100 shadow-xl shadow-purple-900/5">
+          <div className="p-8 sm:p-12 rounded-3xl bg-white/95 backdrop-blur-sm border-2 border-purple-100/90 shadow-2xl shadow-purple-900/10 relative overflow-hidden">
+            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-purple-600 via-pink-500 to-amber-500" />
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-purple-100 border border-purple-200 flex items-center justify-center text-purple-700">
-                <Compass className="w-5 h-5" />
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-purple-600/30">
+                <Compass className="w-6 h-6" />
               </div>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
-                Our History
-              </h2>
+              <div>
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+                  Our History
+                </h2>
+                <p className="text-xs text-purple-700 font-semibold tracking-wider uppercase">15 Years of Transformative Impact</p>
+              </div>
             </div>
             <div className="space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed font-light">
               <p>
-                <strong>Connecting Hearts of Women for Positive Change Initiative</strong> (aka <strong>Connecting Hearts Initiative / CHI</strong>) started informally about 15 years ago, when the visioner had a burden to see women excel in life and fulfill their God-given potential irrespective of the challenges they were facing.
+                <strong className="text-purple-950 font-semibold">Connecting Hearts of Women for Positive Change Initiative</strong> (aka <strong className="text-purple-950 font-semibold">Connecting Hearts Initiative / CHI</strong>) started informally about 15 years ago, when the visioner had a burden to see women excel in life and fulfill their God-given potential irrespective of the challenges they were facing.
               </p>
               <p>
                 She invited her friends to join in praying, and this gave birth to the first Connecting Hearts women's conference in 2010. The organization was formally registered in 2011 with the Corporate Affairs Commission of Nigeria.
@@ -68,11 +76,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             {/* Mission */}
             <div
               id="mission-card"
-              className="p-8 rounded-3xl bg-white border border-purple-100 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+              className="p-8 sm:p-10 rounded-3xl bg-white border-2 border-pink-100/90 shadow-xl shadow-pink-900/5 hover:shadow-2xl hover:border-pink-300 transition-all flex flex-col justify-between relative overflow-hidden"
             >
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-pink-500 to-rose-500" />
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-pink-50 border border-pink-200 flex items-center justify-center text-pink-700 mb-6 shadow-sm">
-                  <Target className="w-6 h-6 text-pink-600" />
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-600 flex items-center justify-center text-white mb-6 shadow-md shadow-pink-500/30">
+                  <Target className="w-7 h-7" />
                 </div>
                 <h3 className="font-display font-bold text-2xl text-slate-900 mb-3">
                   Mission
@@ -81,34 +90,36 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   To promote sustainable human development of youth and women, by connecting them to knowledge, experience, and resources necessary to improve their quality of life and environment.
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-purple-50 text-xs text-purple-700 font-semibold uppercase tracking-wider">
-                Dignity • Faith • Sustainability • Community
+              <div className="mt-8 pt-4 border-t border-pink-100 flex items-center gap-2 text-xs text-pink-700 font-bold uppercase tracking-wider">
+                <Heart className="w-3.5 h-3.5 fill-pink-500 text-pink-500" />
+                <span>Dignity • Faith • Sustainability • Community</span>
               </div>
             </div>
 
             {/* Core Activities */}
             <div
               id="activities-card"
-              className="p-8 rounded-3xl bg-white border border-purple-100 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+              className="p-8 sm:p-10 rounded-3xl bg-white border-2 border-amber-100/90 shadow-xl shadow-amber-900/5 hover:shadow-2xl hover:border-amber-300 transition-all flex flex-col justify-between relative overflow-hidden"
             >
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-500 to-orange-500" />
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 mb-6 shadow-sm">
-                  <Sparkles className="w-6 h-6 text-amber-600" />
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-white mb-6 shadow-md shadow-amber-500/30">
+                  <Sparkles className="w-7 h-7" />
                 </div>
                 <h3 className="font-display font-bold text-2xl text-slate-900 mb-3">
                   Core Activities
                 </h3>
                 <p className="text-slate-700 text-base leading-relaxed">
-                  The core activities of the organization are <strong>youth and women's economic empowerment</strong> and <strong>environmental management</strong>.
+                  The core activities of the organization are <strong className="text-amber-950 font-semibold">youth and women's economic empowerment</strong> and <strong className="text-amber-950 font-semibold">environmental management</strong>.
                 </p>
               </div>
-              <ul className="mt-6 pt-4 border-t border-purple-50 space-y-2 text-xs sm:text-sm text-slate-600 font-medium">
-                <li className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-pink-500" />
+              <ul className="mt-8 pt-4 border-t border-amber-100 space-y-2.5 text-xs sm:text-sm text-slate-700 font-medium">
+                <li className="flex items-center gap-2.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 shadow-sm" />
                   <span>Vocational mastery & micro-enterprise launch</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-500" />
+                <li className="flex items-center gap-2.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 shadow-sm" />
                   <span>Climate change adaptation & tree propagation</span>
                 </li>
               </ul>
@@ -116,13 +127,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Advisory Board Section */}
-          <div id="advisory-board-section" className="space-y-6">
-            <div className="text-center space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 border border-purple-200 text-purple-800 text-xs font-semibold uppercase tracking-wider">
+          <div id="advisory-board-section" className="space-y-8 pt-4">
+            <div className="text-center space-y-2.5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 border border-purple-200 text-purple-900 text-xs font-semibold uppercase tracking-wider shadow-sm">
                 <Users className="w-3.5 h-3.5 text-purple-700" />
                 <span>Governance & Wisdom</span>
               </div>
-              <h2 className="font-display font-bold text-3xl text-slate-900 tracking-tight">
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
                 Advisory Board
               </h2>
               <p className="text-sm text-slate-600 max-w-xl mx-auto">
@@ -135,13 +146,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <div
                   key={idx}
                   id={`advisor-card-${idx}`}
-                  className="p-5 rounded-2xl bg-white border border-purple-100 shadow-sm hover:shadow-md hover:border-purple-300 transition-all flex items-center gap-4"
+                  className="p-5 rounded-2xl bg-white border border-purple-200/80 shadow-md hover:shadow-xl hover:border-purple-400 hover:scale-[1.02] transition-all flex items-center gap-4 group"
                 >
-                  <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center font-bold text-white text-base shrink-0 shadow-sm">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 flex items-center justify-center font-bold text-white text-base shrink-0 shadow-md group-hover:scale-105 transition-transform">
                     {advisor.name.charAt(0)}
                   </div>
                   <div>
-                    <h4 className="font-semibold text-slate-900 text-sm sm:text-base leading-snug">
+                    <h4 className="font-bold text-slate-900 text-sm sm:text-base leading-snug group-hover:text-purple-900 transition-colors">
                       {advisor.name}
                     </h4>
                     <p className="text-xs text-purple-700 font-medium mt-0.5">{advisor.role}</p>
@@ -157,17 +168,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           SECTION 2: BOARD OF TRUSTEES
           Individual full profile cards with uniform image heights & alignment
          ========================================================================= */}
-      <section id="trustees-section" className="py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-purple-50">
+      <section id="trustees-section" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f9f2fe] via-[#f4e8fa] to-[#fcfaff] border-t border-purple-100">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 border border-purple-200 text-purple-800 text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 border border-purple-200 text-purple-900 text-xs font-semibold uppercase tracking-wider shadow-sm">
               <Users className="w-3.5 h-3.5 text-pink-600" />
               <span>Fiduciary Leadership</span>
             </div>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
               Board of Trustees
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+            <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-light">
               Meet the visionary trustees providing executive leadership, strategic direction, and enduring commitment to women’s rehabilitation and economic empowerment.
             </p>
           </div>
@@ -177,7 +188,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <div
                 key={trustee.id}
                 id={`trustee-card-${trustee.id}`}
-                className="rounded-3xl p-6 sm:p-8 lg:p-10 bg-[#fbf9fe] border border-purple-100 shadow-sm hover:shadow-md transition-all"
+                className="rounded-3xl p-6 sm:p-8 lg:p-10 bg-white/95 backdrop-blur-sm border border-purple-200/90 shadow-xl shadow-purple-900/5 hover:shadow-2xl hover:border-purple-300 transition-all"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                   {/* Trustee Image & Identity Column */}

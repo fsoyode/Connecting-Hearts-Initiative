@@ -128,53 +128,67 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
 
         {/* Seamless Blend Transition to Section 2 */}
         <div
-          className="absolute bottom-0 inset-x-0 h-36 bg-gradient-to-t from-[#fcfbfe] via-[#fcfbfe]/70 to-transparent pointer-events-none z-10"
+          className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-[#fcfaff] via-[#f7eefc]/80 to-transparent pointer-events-none z-10"
           aria-hidden="true"
         />
 
         {/* Lower Left Hero Content */}
         <div className="relative z-20 max-w-7xl mx-auto w-full">
           <div className="max-w-xl text-left space-y-2.5">
-            {/* Organization Mini Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 shadow-md">
-              <img
-                src={BRAND_ASSETS.logo}
-                alt="Connecting Hearts Initiative Logo"
-                className="w-4 h-4 rounded-full object-cover bg-white"
-                referrerPolicy="no-referrer"
-              />
-              <span className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-purple-200 uppercase">
-                Women’s Empowerment
-              </span>
-            </div>
+            {/* Organization Mini Badge & Title - Direct over video with no background card */}
+            <div id="hero-title-content" className="space-y-2">
+              {/* Organization Mini Badge */}
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm border border-white/20 shadow-md">
+                <img
+                  src={BRAND_ASSETS.logo}
+                  alt="Connecting Hearts Initiative Logo"
+                  className="w-3.5 h-3.5 rounded-full object-cover bg-white p-0.5"
+                  referrerPolicy="no-referrer"
+                />
+                <span className="text-[10px] font-bold tracking-wider text-purple-200 uppercase drop-shadow-sm">
+                  Women’s Empowerment
+                </span>
+              </div>
 
-            {/* Title & Tagline in the Lower Left */}
-            <div>
-              <h1 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-snug drop-shadow-lg">
+              {/* Title */}
+              <h1 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
                 Connecting Hearts Initiative
               </h1>
-              <p className="font-serif-elegant italic text-sm sm:text-base md:text-lg text-purple-200 mt-0.5 drop-shadow">
+            </div>
+
+            {/* ...discover the real you! Tagline - Fully transparent so video is clearly visible underneath */}
+            <div
+              id="hero-tagline-transparent"
+              className="flex items-center gap-2.5 w-fit"
+            >
+              <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-pink-500 to-amber-400 flex items-center justify-center text-white shrink-0 shadow-md shadow-pink-900/40">
+                <Heart className="w-3.5 h-3.5 fill-white" />
+              </div>
+              <p className="font-serif-elegant italic text-base sm:text-lg md:text-xl text-pink-100 font-semibold tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
                 ...discover the real you!
               </p>
             </div>
 
-            {/* Lower-left Quick Actions */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+            {/* Hero Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              {/* Discover Our Mission Button - Bolder, vibrant gradient with distinct hover color transition */}
               <button
                 id="hero-discover-mission-btn"
                 onClick={() => onNavigate('about')}
-                className="px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-purple-600 hover:bg-purple-500 shadow-lg shadow-purple-950/40 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] flex items-center gap-1.5 group cursor-pointer"
+                className="px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-pink-500 hover:via-purple-600 hover:to-amber-500 shadow-xl shadow-purple-950/60 hover:shadow-pink-500/40 border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 group cursor-pointer"
               >
                 <span>Discover Our Mission</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
+
+              {/* See Our Projects Button - Bolder, brighter sunny amber/gold gradient with distinct hover color shift */}
               <button
                 id="hero-see-projects-btn"
                 onClick={() => onNavigate('projects')}
-                className="px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-white/20 hover:bg-white/30 border border-white/40 backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
+                className="px-6 py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-slate-950 bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 hover:from-purple-600 hover:via-pink-600 hover:to-indigo-600 hover:text-white shadow-xl shadow-amber-950/50 hover:shadow-purple-500/40 border-2 border-amber-200 hover:border-purple-300 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 group cursor-pointer"
               >
                 <span>See Our Projects</span>
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <Sparkles className="w-4 h-4 text-amber-900 group-hover:text-amber-200 transition-colors" />
               </button>
             </div>
           </div>
@@ -185,10 +199,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
           SECTION 2: WELCOME SECTION
           Divided into two equal halves (50% Welcome Message, 50% Video with Woman Thumbnail)
          ========================================================================= */}
-      <section id="welcome-section" className="relative pt-12 pb-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fcfbfe] via-[#f7f2fd] to-[#fbf9fe] overflow-hidden">
+      <section id="welcome-section" className="relative pt-12 pb-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fcfaff] via-[#f5ebfc] to-[#f9f2fe] overflow-hidden">
         {/* Subtle decorative color ambient glows */}
-        <div className="absolute top-1/4 -left-20 w-72 h-72 bg-purple-300/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 -right-20 w-80 h-80 bg-pink-300/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 -left-20 w-80 h-80 bg-gradient-to-tr from-purple-400/30 to-pink-400/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 -right-20 w-96 h-96 bg-gradient-to-bl from-pink-400/30 via-indigo-300/25 to-amber-300/25 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
