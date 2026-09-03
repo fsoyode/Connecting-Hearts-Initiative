@@ -1,10 +1,11 @@
 import { Trustee, ProjectItem, BankAccount } from '../types';
+import videoThumbnailImg from '../assets/images/video_thumbnail_1788041270464.jpg';
 
 export const BRAND_ASSETS = {
   logo: 'https://res.cloudinary.com/cxmj9bhs/image/upload/v1787954565/logo.jpg',
   heroVideo: 'https://res.cloudinary.com/cxmj9bhs/video/upload/v1787951755/Connecting_Hearts_Women_transformed.mp4',
   welcomeVideo: 'https://res.cloudinary.com/cxmj9bhs/video/upload/v1787952180/ConnectingHearts.mp4',
-  videoThumbnail: '/src/assets/images/video_thumbnail_1788041270464.jpg',
+  videoThumbnail: videoThumbnailImg,
   ebookCover: 'https://res.cloudinary.com/cxmj9bhs/image/upload/v1788039654/Ebook_Cover.png',
   aboutBanner: 'https://res.cloudinary.com/cxmj9bhs/image/upload/v1787952853/H3.png',
   bloomingDamesBanner: 'https://res.cloudinary.com/cxmj9bhs/image/upload/v1787952760/H2.png',
@@ -19,6 +20,8 @@ export const CONTACT_INFO = {
   phones: ['0802 323 6874', '0703 743 0434', '0805 635 4859'],
   primaryPhone: '0802 323 6874',
   email: 'connectingheartsinitiative@gmail.com',
+  inboxEmail: 'connectingheartsinitiative1@gmail.com',
+  bloomingDamesEmail: 'bloomingdamescentre@gmail.com',
   website: 'www.connectingheartsinitiative.org',
   papdwi: {
     name: 'Pan African Purpose-Driven Women Initiative',

@@ -255,6 +255,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
                   <video
                     ref={welcomeVideoRef}
                     poster={BRAND_ASSETS.videoThumbnail}
+                    preload="none"
                     className="w-full h-full object-cover"
                     playsInline
                     controls={isPlayingWelcomeVideo}
@@ -266,22 +267,33 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
                     Your browser does not support the video tag.
                   </video>
 
-                  {/* Play/Pause Overlay with Woman Thumbnail when paused */}
+                  {/* Explicit Woman Thumbnail & Play Overlay visible on ALL devices before playing */}
                   {!isPlayingWelcomeVideo && (
                     <div
                       onClick={handleToggleWelcomeVideo}
-                      className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 hover:bg-black/40"
+                      className="absolute inset-0 z-10 cursor-pointer overflow-hidden group/thumb"
                     >
-                      <button
-                        id="welcome-video-play-btn"
-                        type="button"
-                        className="w-20 h-20 rounded-full bg-gradient-to-tr from-purple-600 via-pink-500 to-amber-400 text-white flex items-center justify-center shadow-xl shadow-purple-950/60 transform group-hover:scale-110 transition-transform duration-300 focus:outline-none focus:ring-4 focus:ring-purple-400/50"
-                        aria-label="Play Overview Video"
-                      >
-                        <Play className="w-8 h-8 ml-1 fill-white" />
-                      </button>
-                      <div className="mt-4 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-medium tracking-wide shadow-lg">
-                        Click to watch our mission in action
+                      {/* Explicit thumbnail image ensuring full visibility on all mobile and desktop devices */}
+                      <img
+                        src={BRAND_ASSETS.videoThumbnail}
+                        alt="Connecting Hearts Initiative Video Overview Thumbnail"
+                        className="w-full h-full object-cover transform group-hover/thumb:scale-105 transition-transform duration-700 ease-out"
+                        loading="eager"
+                      />
+
+                      {/* Translucent gradient backdrop with play trigger */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20 flex flex-col items-center justify-center transition-all duration-300 group-hover/thumb:bg-black/35">
+                        <button
+                          id="welcome-video-play-btn"
+                          type="button"
+                          className="w-20 h-20 rounded-full bg-gradient-to-tr from-purple-600 via-pink-500 to-amber-400 text-white flex items-center justify-center shadow-2xl shadow-purple-950/70 transform group-hover/thumb:scale-110 active:scale-95 transition-transform duration-300 focus:outline-none focus:ring-4 focus:ring-purple-400/50 cursor-pointer"
+                          aria-label="Play Overview Video"
+                        >
+                          <Play className="w-8 h-8 ml-1 fill-white" />
+                        </button>
+                        <div className="mt-4 px-4 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold tracking-wide shadow-lg">
+                          Click to watch our mission in action
+                        </div>
                       </div>
                     </div>
                   )}

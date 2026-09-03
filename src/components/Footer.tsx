@@ -148,8 +148,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-pink-400 shrink-0" />
-                <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-amber-300 transition-colors text-xs sm:text-sm">
-                  {CONTACT_INFO.email}
+                <a
+                  id="footer-email-link"
+                  href={`mailto:${CONTACT_INFO.email}`}
+                  className="text-amber-300 hover:text-amber-200 font-bold underline underline-offset-2 transition-colors text-xs sm:text-sm bg-gradient-to-r from-purple-900/90 to-pink-900/60 px-2.5 py-1 rounded-lg border border-amber-400/60 shadow-md inline-flex items-center gap-1.5"
+                >
+                  <span>{CONTACT_INFO.email}</span>
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
@@ -172,10 +176,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <p className="text-xs text-white font-semibold">{CONTACT_INFO.papdwi.name}</p>
               <a
                 href={`mailto:${CONTACT_INFO.papdwi.email}`}
-                className="text-xs text-amber-300 hover:text-amber-200 inline-flex items-center gap-1 mt-1"
+                className="text-xs text-slate-300 hover:text-white underline inline-flex items-center gap-1 mt-1 transition-colors"
               >
                 <span>{CONTACT_INFO.papdwi.email}</span>
-                <ExternalLink className="w-3 h-3" />
+                <ExternalLink className="w-3 h-3 text-slate-400" />
               </a>
             </div>
           </div>

@@ -459,8 +459,8 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-white shrink-0 shadow-md">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <a href={`mailto:${CONTACT_INFO.papdwi.email}`} className="hover:text-purple-900 underline text-xs sm:text-sm text-slate-800 font-medium">
-                    {CONTACT_INFO.papdwi.email}
+                  <a href={`mailto:${CONTACT_INFO.bloomingDamesEmail || 'bloomingdamescentre@gmail.com'}`} className="hover:text-purple-900 underline text-xs sm:text-sm text-slate-800 font-semibold">
+                    {CONTACT_INFO.bloomingDamesEmail || 'bloomingdamescentre@gmail.com'}
                   </a>
                 </div>
               </div>

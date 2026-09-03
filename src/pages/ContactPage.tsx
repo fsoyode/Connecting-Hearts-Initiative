@@ -19,6 +19,8 @@ interface ContactPageProps {
 }
 
 export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast }) => {
+  const RECIPIENT_EMAIL = 'connectingheartsinitiative1@gmail.com';
+
   const [formState, setFormState] = useState({
     firstName: '',
     lastName: '',
@@ -38,6 +40,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [generatedMailto, setGeneratedMailto] = useState('');
 
   const validate = () => {
     const errs: typeof errors = {};
@@ -60,6 +63,28 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
     return errs;
   };
 
+  const buildMailtoUrl = () => {
+    const fullName = `${formState.firstName.trim()} ${formState.lastName.trim()}`.trim();
+    const mailSubject = `[CHI Inquiry] ${formState.subject} - from ${fullName}`;
+    const mailBody = `Hello Connecting Hearts Initiative Team,
+
+I am writing to you through the website contact form:
+
+• Sender Name: ${fullName}
+• Sender Email: ${formState.email.trim()}
+• Phone Number: ${formState.phone.trim() || 'Not provided'}
+• Subject Category: ${formState.subject}
+
+--------------------------------------------------
+MESSAGE:
+${formState.message.trim()}
+--------------------------------------------------
+
+Sent via Connecting Hearts Initiative Portal for follow-up and correspondence.`;
+
+    return `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
@@ -73,12 +98,24 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
     setErrors({});
     setIsSubmitting(true);
 
-    // Demonstration submission handler structured for backend connection (Node, Firebase, Formspree, etc.)
+    const mailtoUrl = buildMailtoUrl();
+    setGeneratedMailto(mailtoUrl);
+
+    // Trigger user's mail client linked directly to connectingheartsinitiative1@gmail.com
+    try {
+      const mailWindow = window.open(mailtoUrl, '_blank');
+      if (!mailWindow) {
+        window.location.href = mailtoUrl;
+      }
+    } catch {
+      window.location.href = mailtoUrl;
+    }
+
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSuccess(true);
-      showToast('Thank you! Your message has been received (Demo Mode). We will respond promptly.', 'success');
-    }, 1000);
+      showToast(`Your message has been routed to ${RECIPIENT_EMAIL}`, 'success');
+    }, 600);
   };
 
   const handleReset = () => {
@@ -91,6 +128,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
       message: '',
       agreePrivacy: false,
     });
+    setGeneratedMailto('');
     setIsSuccess(false);
   };
 
@@ -144,21 +182,39 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
             {isSuccess ? (
               <div
                 id="contact-success-state"
-                className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-4 text-center animate-fadeIn shadow-sm"
+                className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-emerald-50 via-purple-50/40 to-pink-50/30 border-2 border-emerald-200 text-emerald-950 space-y-5 text-center animate-fadeIn shadow-lg"
               >
-                <div className="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center mx-auto text-emerald-700 shadow-sm">
+                <div className="w-16 h-16 rounded-full bg-emerald-100 border-2 border-emerald-300 flex items-center justify-center mx-auto text-emerald-700 shadow-md">
                   <CheckCircle2 className="w-9 h-9" />
                 </div>
-                <h3 className="font-display font-bold text-2xl text-slate-900">
-                  Message Transmitted!
-                </h3>
-                <p className="text-sm text-emerald-800 max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong>{formState.firstName}</strong>. Your message regarding <em>"{formState.subject}"</em> has been logged. Our administrative team will reach out via <strong>{formState.email}</strong>.
-                </p>
-                <div className="pt-2">
+                <div className="space-y-2">
+                  <h3 className="font-display font-bold text-2xl text-slate-900">
+                    Message Prepared & Routed!
+                  </h3>
+                  <p className="text-sm text-slate-700 max-w-md mx-auto leading-relaxed">
+                    Thank you, <strong className="text-purple-950">{formState.firstName}</strong>. Your message regarding <em>"{formState.subject}"</em> is linked to our official correspondence mailbox:
+                  </p>
+                  <div className="inline-block p-3 rounded-2xl bg-white border border-emerald-200 shadow-sm">
+                    <span className="text-xs text-slate-500 block uppercase font-bold tracking-wider">Recipient Address</span>
+                    <span className="font-mono font-bold text-sm sm:text-base text-purple-950 select-all">
+                      {RECIPIENT_EMAIL}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                  {generatedMailto && (
+                    <a
+                      href={generatedMailto}
+                      className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:from-purple-500 hover:to-pink-500 transition-all shadow-md flex items-center gap-2 cursor-pointer"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Open in Email App</span>
+                    </a>
+                  )}
                   <button
                     onClick={handleReset}
-                    className="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-emerald-700 hover:bg-emerald-800 transition-colors shadow-md cursor-pointer"
+                    className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-purple-900 bg-purple-100 hover:bg-purple-200 transition-colors cursor-pointer border border-purple-200"
                   >
                     Send Another Message
                   </button>
@@ -364,11 +420,20 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900">Email Address</h4>
-                    <a href={`mailto:${CONTACT_INFO.email}`} className="text-purple-700 font-bold hover:text-purple-900 underline text-xs sm:text-sm mt-0.5 block">
-                      {CONTACT_INFO.email}
-                    </a>
+                  <div className="space-y-1">
+                    <h4 className="font-bold text-slate-900">Email Addresses</h4>
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-purple-700 block">Direct Correspondence & Follow-ups</span>
+                      <a href={`mailto:${RECIPIENT_EMAIL}`} className="text-purple-900 font-bold hover:underline text-xs sm:text-sm block">
+                        {RECIPIENT_EMAIL}
+                      </a>
+                    </div>
+                    <div className="pt-0.5">
+                      <span className="text-[10px] uppercase font-bold text-slate-500 block">General Information</span>
+                      <a href={`mailto:${CONTACT_INFO.email}`} className="text-slate-700 hover:text-purple-900 hover:underline text-xs block">
+                        {CONTACT_INFO.email}
+                      </a>
+                    </div>
                   </div>
                 </div>
 
