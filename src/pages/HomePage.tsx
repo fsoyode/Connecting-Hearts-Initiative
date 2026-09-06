@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PageId } from '../types';
-import { BRAND_ASSETS, STATS } from '../data/organizationData';
-import { Play, Pause, Download, Heart, ArrowRight, Award, GraduationCap, Sparkles, BookOpen, CheckCircle, ShieldCheck } from 'lucide-react';
+import { BRAND_ASSETS, STATS, MISSION_STATEMENT, REGISTRATION_INFO } from '../data/organizationData';
+import { Play, Pause, Download, Heart, ArrowRight, Award, GraduationCap, Sparkles, BookOpen, CheckCircle, ShieldCheck, Target, FileText } from 'lucide-react';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
@@ -13,8 +13,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
   const [isPlayingWelcomeVideo, setIsPlayingWelcomeVideo] = useState(false);
   const welcomeVideoRef = useRef<HTMLVideoElement | null>(null);
 
-  // Animated counters
-  const [counts, setCounts] = useState({ 0: 0, 1: 0, 2: 0 });
+  // Animated counters for verified statistics
+  const [counts, setCounts] = useState<{ [key: number]: number }>({ 0: 0, 1: 0, 2: 0, 3: 0 });
   const [hasAnimatedStats, setHasAnimatedStats] = useState(false);
   const statsRef = useRef<HTMLDivElement | null>(null);
 
@@ -35,39 +35,45 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
     }
   };
 
-  // Trigger statistics counter when in view
+  // Trigger smooth 60fps statistics counter when in view
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         const [entry] = entries;
         if (entry.isIntersecting && !hasAnimatedStats) {
           setHasAnimatedStats(true);
-          const duration = 2000;
-          const steps = 60;
-          const intervalTime = duration / steps;
-          let step = 0;
+          const duration = 1800;
+          const startTime = performance.now();
 
-          const timer = setInterval(() => {
-            step++;
-            const progress = step / steps;
+          const stepAnimate = (currentTime: number) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease-out cubic calculation for smooth organic counter feel
+            const easeOutProgress = 1 - Math.pow(1 - progress, 3);
+
             setCounts({
-              0: Math.min(STATS[0].value, Math.floor(STATS[0].value * progress)),
-              1: Math.min(STATS[1].value, Math.floor(STATS[1].value * progress)),
-              2: Math.min(STATS[2].value, Math.floor(STATS[2].value * progress)),
+              0: Math.round(STATS[0].value * easeOutProgress),
+              1: Math.round(STATS[1].value * easeOutProgress),
+              2: Math.round(STATS[2].value * easeOutProgress),
+              3: Math.round(STATS[3].value * easeOutProgress),
             });
 
-            if (step >= steps) {
-              clearInterval(timer);
+            if (progress < 1) {
+              requestAnimationFrame(stepAnimate);
+            } else {
               setCounts({
                 0: STATS[0].value,
                 1: STATS[1].value,
                 2: STATS[2].value,
+                3: STATS[3].value,
               });
             }
-          }, intervalTime);
+          };
+
+          requestAnimationFrame(stepAnimate);
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
 
     if (statsRef.current) {
@@ -132,16 +138,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
           aria-hidden="true"
         />
 
-        {/* Lower Left Hero Content */}
+        {/* Lower Left Hero Content - Constrained to 1/3 max width to keep video prominent */}
         <div className="relative z-20 max-w-7xl mx-auto w-full">
-          <div className="max-w-xl text-left space-y-2.5">
+          <div className="w-full max-w-xs sm:max-w-sm lg:max-w-[32%] text-left space-y-2.5">
             {/* Organization Mini Badge & Title - Direct over video with no background card */}
-            <div id="hero-title-content" className="space-y-2">
+            <div id="hero-title-content" className="space-y-1.5">
               {/* Organization Mini Badge */}
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm border border-white/20 shadow-md">
                 <img
                   src={BRAND_ASSETS.logo}
-                  alt="Connecting Hearts Initiative Logo"
+                  alt="CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Logo"
                   className="w-3.5 h-3.5 rounded-full object-cover bg-white p-0.5"
                   referrerPolicy="no-referrer"
                 />
@@ -150,9 +156,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
                 </span>
               </div>
 
-              {/* Title */}
-              <h1 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-                Connecting Hearts Initiative
+              {/* Title - Scaled down and arranged in two balanced, natural lines constrained within 1/3 of the Hero section */}
+              <h1 className="font-display tracking-tight leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] uppercase">
+                <span className="block font-extrabold text-sm sm:text-base md:text-lg text-white">
+                  CONNECTING HEARTS OF WOMEN
+                </span>
+                <span className="block font-bold text-xs sm:text-sm md:text-base text-purple-100 mt-0.5">
+                  FOR POSITIVE CHANGE INITIATIVE
+                </span>
               </h1>
             </div>
 
@@ -161,34 +172,34 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
               id="hero-tagline-transparent"
               className="flex items-center gap-2.5 w-fit"
             >
-              <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-pink-500 to-amber-400 flex items-center justify-center text-white shrink-0 shadow-md shadow-pink-900/40">
-                <Heart className="w-3.5 h-3.5 fill-white" />
+              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-pink-500 to-amber-400 flex items-center justify-center text-white shrink-0 shadow-md shadow-pink-900/40">
+                <Heart className="w-3 h-3 fill-white" />
               </div>
-              <p className="font-serif-elegant italic text-base sm:text-lg md:text-xl text-pink-100 font-semibold tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+              <p className="font-serif-elegant italic text-sm sm:text-base text-pink-100 font-semibold tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
                 ...discover the real you!
               </p>
             </div>
 
             {/* Hero Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              {/* Discover Our Mission Button - Bolder, vibrant gradient with distinct hover color transition */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              {/* Discover Our Mission Button - Compact and bounded */}
               <button
                 id="hero-discover-mission-btn"
                 onClick={() => onNavigate('about')}
-                className="px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-pink-500 hover:via-purple-600 hover:to-amber-500 shadow-xl shadow-purple-950/60 hover:shadow-pink-500/40 border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 group cursor-pointer"
+                className="px-4.5 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs font-bold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-pink-500 hover:via-purple-600 hover:to-amber-500 shadow-xl shadow-purple-950/60 hover:shadow-pink-500/40 border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-1.5 group cursor-pointer"
               >
                 <span>Discover Our Mission</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </button>
 
-              {/* See Our Projects Button - Bolder, brighter sunny amber/gold gradient with distinct hover color shift */}
+              {/* See Our Projects Button - Compact and bounded */}
               <button
                 id="hero-see-projects-btn"
                 onClick={() => onNavigate('projects')}
-                className="px-6 py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-slate-950 bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 hover:from-purple-600 hover:via-pink-600 hover:to-indigo-600 hover:text-white shadow-xl shadow-amber-950/50 hover:shadow-purple-500/40 border-2 border-amber-200 hover:border-purple-300 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 group cursor-pointer"
+                className="px-4.5 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs font-extrabold text-slate-950 bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 hover:from-purple-600 hover:via-pink-600 hover:to-indigo-600 hover:text-white shadow-xl shadow-amber-950/50 hover:shadow-purple-500/40 border-2 border-amber-200 hover:border-purple-300 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-1.5 group cursor-pointer"
               >
                 <span>See Our Projects</span>
-                <Sparkles className="w-4 h-4 text-amber-900 group-hover:text-amber-200 transition-colors" />
+                <Sparkles className="w-3.5 h-3.5 text-amber-900 group-hover:text-amber-200 transition-colors" />
               </button>
             </div>
           </div>
@@ -213,20 +224,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
                 <span>Our Heart & Calling</span>
               </div>
 
-              <h2 className="font-serif-elegant text-4xl sm:text-5xl lg:text-6xl font-normal text-slate-900 tracking-tight leading-tight">
+              <h2 className="font-serif-elegant text-3xl sm:text-4xl lg:text-5xl font-normal text-slate-900 tracking-tight leading-tight">
                 Welcome to <br />
-                <span className="italic font-light bg-gradient-to-r from-purple-700 via-pink-600 to-indigo-700 bg-clip-text text-transparent">Connecting Hearts</span>
+                <span className="italic font-light bg-gradient-to-r from-purple-700 via-pink-600 to-indigo-700 bg-clip-text text-transparent">Connecting Hearts of Women</span>
               </h2>
 
               <p className="text-slate-700 text-base sm:text-lg leading-relaxed font-normal">
-                Welcome to <strong className="text-purple-950 font-semibold">Connecting Hearts of Women for Positive Change Initiative (Connecting Hearts Initiative / CHI)</strong>. We are a faith-anchored humanitarian organization devoted to breaking cycles of trauma, exploitation, and vulnerability among women and girls.
+                Welcome to <strong className="text-purple-950 font-semibold">CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE</strong>. Formally registered on <strong>December 8, 2011 (RC 48906)</strong>, we are a faith-anchored humanitarian organization devoted to breaking cycles of trauma, exploitation, and vulnerability among women and girls.
               </p>
 
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                From our first prayers and gathering in 2010 to our formal registration in 2011, our mandate has remained steadfast: to promote sustainable human development by connecting women to knowledge, mentorship, trauma-informed care, and vocational resources necessary to reclaim their divine dignity and future.
-              </p>
+              {/* Standardized Mission Statement Callout */}
+              <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-purple-50 via-pink-50/60 to-white border-2 border-purple-200/90 shadow-sm space-y-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-full bg-purple-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <Target className="w-3.5 h-3.5" />
+                  </div>
+                  <span className="text-xs font-bold text-purple-900 uppercase tracking-wider">Our Mission</span>
+                </div>
+                <blockquote className="text-slate-800 text-sm sm:text-base leading-relaxed font-serif-elegant italic border-l-2 border-purple-500 pl-3">
+                  “{MISSION_STATEMENT}”
+                </blockquote>
+              </div>
 
-              <div className="pt-3 flex flex-wrap gap-4 items-center">
+              <div className="pt-2 flex flex-wrap gap-4 items-center">
                 <button
                   id="welcome-learn-more-btn"
                   onClick={() => onNavigate('about')}
@@ -261,7 +281,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
                     controls={isPlayingWelcomeVideo}
                     onPlay={() => setIsPlayingWelcomeVideo(true)}
                     onPause={() => setIsPlayingWelcomeVideo(false)}
-                    aria-label="Connecting Hearts Initiative Overview Video"
+                    aria-label="CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Overview Video"
                   >
                     <source src={BRAND_ASSETS.welcomeVideo} type="video/mp4" />
                     Your browser does not support the video tag.
@@ -276,7 +296,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
                       {/* Explicit thumbnail image ensuring full visibility on all mobile and desktop devices */}
                       <img
                         src={BRAND_ASSETS.videoThumbnail}
-                        alt="Connecting Hearts Initiative Video Overview Thumbnail"
+                        alt="CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Video Overview Thumbnail"
                         className="w-full h-full object-cover transform group-hover/thumb:scale-105 transition-transform duration-700 ease-out"
                         loading="eager"
                       />
@@ -304,7 +324,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
                     <h3 className="font-display font-bold text-slate-900 text-base sm:text-lg">
                       Transforming Lives, Rebuilding Hope
                     </h3>
-                    <p className="text-xs text-purple-700 font-medium">Connecting Hearts Initiative Documentary & Overview</p>
+                    <p className="text-xs text-purple-700 font-medium">CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Documentary & Overview</p>
                   </div>
                   <button
                     id="welcome-video-control-btn"
@@ -322,8 +342,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
       </section>
 
       {/* =========================================================================
-          SECTION 3: IMPACT STATISTICS
-          Animated number counters triggered on viewport entry
+          SECTION 3: IMPACT STATISTICS (VERIFIED FIGURES)
+          Dynamic animated number counters triggered on viewport entry
          ========================================================================= */}
       <section
         ref={statsRef}
@@ -333,69 +353,129 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
         <div className="max-w-7xl mx-auto text-center space-y-4 mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold uppercase tracking-wider shadow-sm">
             <Award className="w-3.5 h-3.5 text-amber-600" />
-            <span>Proven Social Impact</span>
+            <span>Verified Organizational Impact</span>
           </div>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
             Our Measurable Footprint of Transformation
           </h2>
           <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
-            Real lives empowered, sustainable communities built, and systemic cycles of vulnerability broken across Nigeria.
+            Accredited and verified figures reflecting our dedicated fieldwork, brothel interventions, youth mentoring, and women empowerment.
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Card 1: Projects */}
+        {/* 4 Verified Metric Cards with Dynamic Counters */}
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Card 1: 15 Editions of Women's Conference */}
           <div
-            id="stat-card-projects"
-            className="group relative p-8 rounded-3xl bg-white border border-purple-200/80 shadow-md hover:shadow-xl hover:border-purple-400 hover:scale-[1.02] transition-all duration-300 flex flex-col items-center text-center"
+            id="stat-card-conferences"
+            className="group relative p-7 rounded-3xl bg-white border-2 border-purple-100 shadow-md hover:shadow-xl hover:border-purple-300 hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between text-center"
           >
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-md shadow-purple-600/30">
-              <Award className="w-8 h-8" />
+            <div>
+              <div className="inline-block text-[11px] font-bold text-purple-700 uppercase tracking-wider bg-purple-50 px-3 py-1 rounded-full border border-purple-200 mb-4">
+                Projects Executed
+              </div>
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-md shadow-purple-600/30">
+                <Sparkles className="w-7 h-7 text-amber-300" />
+              </div>
+              <div className="font-display font-black text-5xl sm:text-6xl bg-gradient-to-r from-purple-700 to-indigo-600 bg-clip-text text-transparent tracking-tight">
+                {counts[0]}
+              </div>
+              <h3 className="mt-3 text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                Conferences & Retreats
+              </h3>
             </div>
-            <div className="font-display font-black text-5xl sm:text-6xl bg-gradient-to-r from-purple-700 to-indigo-600 bg-clip-text text-transparent tracking-tight">
-              {counts[0]}
-              <span className="text-purple-600">+</span>
-            </div>
-            <h3 className="mt-3 text-lg font-bold text-slate-900">Projects Executed</h3>
-            <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
-              Targeted humanitarian initiatives spanning climate resilience, economic empowerment, and community health.
+            <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
+              15 Editions of Women's Conference, Retreats and Community Webinar.
             </p>
           </div>
 
-          {/* Card 2: Ladies of Honor */}
+          {/* Card 2: 20 Medical & Brothel Outreaches */}
+          <div
+            id="stat-card-brothel-outreaches"
+            className="group relative p-7 rounded-3xl bg-white border-2 border-rose-100 shadow-md hover:shadow-xl hover:border-rose-300 hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between text-center"
+          >
+            <div>
+              <div className="inline-block text-[11px] font-bold text-rose-700 uppercase tracking-wider bg-rose-50 px-3 py-1 rounded-full border border-rose-200 mb-4">
+                Projects Executed
+              </div>
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-rose-500 to-red-600 text-white flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-md shadow-rose-600/30">
+                <Award className="w-7 h-7" />
+              </div>
+              <div className="font-display font-black text-5xl sm:text-6xl bg-gradient-to-r from-rose-600 to-red-600 bg-clip-text text-transparent tracking-tight">
+                {counts[1]}
+              </div>
+              <h3 className="mt-3 text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                Medical & Brothel Outreaches
+              </h3>
+            </div>
+            <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
+              20 Medical and evangelistic outreach to various brothels across communities.
+            </p>
+          </div>
+
+          {/* Card 3: 275+ Ladies of Honour Reached */}
           <div
             id="stat-card-ladies"
-            className="group relative p-8 rounded-3xl bg-white border border-pink-200/80 shadow-md hover:shadow-xl hover:border-pink-400 hover:scale-[1.02] transition-all duration-300 flex flex-col items-center text-center"
+            className="group relative p-7 rounded-3xl bg-white border-2 border-pink-100 shadow-md hover:shadow-xl hover:border-pink-300 hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between text-center"
           >
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-600 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-md shadow-pink-600/30">
-              <Heart className="w-8 h-8 fill-white/20" />
+            <div>
+              <div className="inline-block text-[11px] font-bold text-pink-700 uppercase tracking-wider bg-pink-50 px-3 py-1 rounded-full border border-pink-200 mb-4">
+                Lives Transformed
+              </div>
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-600 text-white flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-md shadow-pink-600/30">
+                <Heart className="w-7 h-7 fill-white/20" />
+              </div>
+              <div className="font-display font-black text-5xl sm:text-6xl bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent tracking-tight">
+                {counts[2]}
+                <span className="text-pink-500">{STATS[2].suffix || '+'}</span>
+              </div>
+              <h3 className="mt-3 text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                Ladies of Honour Reached
+              </h3>
             </div>
-            <div className="font-display font-black text-5xl sm:text-6xl bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent tracking-tight">
-              {counts[1]}
-              <span className="text-pink-500">+</span>
-            </div>
-            <h3 className="mt-3 text-lg font-bold text-slate-900">Ladies of Honor Rebuilt</h3>
-            <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
-              Survivors of human trafficking, SGBV, and exploitation graduated into dignified, independent livelihoods.
+            <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
+              275+ Ladies of Honour reached with trauma care, moral restoration, and empowerment.
             </p>
           </div>
 
-          {/* Card 3: Schools Visited */}
+          {/* Card 4: 12 Schools Visited */}
           <div
             id="stat-card-schools"
-            className="group relative p-8 rounded-3xl bg-white border border-amber-200/80 shadow-md hover:shadow-xl hover:border-amber-400 hover:scale-[1.02] transition-all duration-300 flex flex-col items-center text-center"
+            className="group relative p-7 rounded-3xl bg-white border-2 border-amber-100 shadow-md hover:shadow-xl hover:border-amber-300 hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between text-center"
           >
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-600 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-md shadow-amber-600/30">
-              <GraduationCap className="w-8 h-8" />
+            <div>
+              <div className="inline-block text-[11px] font-bold text-amber-700 uppercase tracking-wider bg-amber-50 px-3 py-1 rounded-full border border-amber-200 mb-4">
+                Youth & Education
+              </div>
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-600 text-white flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-md shadow-amber-600/30">
+                <GraduationCap className="w-7 h-7" />
+              </div>
+              <div className="font-display font-black text-5xl sm:text-6xl bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent tracking-tight">
+                {counts[3]}
+              </div>
+              <h3 className="mt-3 text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                Schools Visited
+              </h3>
             </div>
-            <div className="font-display font-black text-5xl sm:text-6xl bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent tracking-tight">
-              {counts[2]}
-              <span className="text-amber-600">+</span>
-            </div>
-            <h3 className="mt-3 text-lg font-bold text-slate-900">Schools Visited</h3>
-            <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
-              Empowering youth through life skills workshops, climate clubs, water access, and moral mentorship.
+            <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
+              12 Secondary schools visited for life skills, climate action, and moral leadership.
             </p>
+          </div>
+        </div>
+
+        {/* CAC Registration Verification Badge */}
+        <div className="mt-12 max-w-2xl mx-auto p-4 rounded-2xl bg-white/90 border border-purple-200 shadow-sm text-center flex flex-col sm:flex-row items-center justify-center gap-3 text-xs sm:text-sm text-slate-700">
+          <div className="flex items-center gap-1.5 font-bold text-purple-950">
+            <ShieldCheck className="w-4 h-4 text-purple-700 shrink-0" />
+            <span>CAC Registration Date:</span>
+          </div>
+          <span className="font-medium text-slate-900">{REGISTRATION_INFO.cacRegistrationDate}</span>
+          <span className="hidden sm:inline text-purple-300">•</span>
+          <div className="flex items-center gap-1.5 font-bold text-purple-950">
+            <span>Registration Number:</span>
+            <span className="font-mono bg-purple-50 text-purple-900 px-2.5 py-0.5 rounded-lg border border-purple-200 font-bold tracking-wide">
+              {REGISTRATION_INFO.registrationNumber}
+            </span>
           </div>
         </div>
       </section>
@@ -538,7 +618,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
                     </button>
 
                     <p className="text-xs text-slate-500 leading-relaxed text-center pt-1">
-                      By submitting this form, you agree to receive communications from Connecting Hearts Initiative. View our{' '}
+                      By submitting this form, you agree to receive communications from CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE. View our{' '}
                       <a
                         href="privacy.html"
                         onClick={(e) => {

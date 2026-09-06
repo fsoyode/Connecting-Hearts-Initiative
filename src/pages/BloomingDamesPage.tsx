@@ -264,7 +264,7 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
                   <span>Institutional Collaboration</span>
                 </h3>
                 <p className="text-sm text-slate-700 leading-relaxed">
-                  <strong>Connecting Hearts Initiative (CHI)</strong> and <strong>Pan African Purpose-Driven Women Initiative (PAPDWI)</strong> operate together under the unified umbrella of <strong>Blooming Dames Centre</strong> to provide seamless care.
+                  <strong>CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE</strong> and <strong>Pan African Purpose-Driven Women Initiative (PAPDWI)</strong> operate together under the unified umbrella of <strong>Blooming Dames Centre</strong> to provide seamless care.
                 </p>
               </div>
             </div>

@@ -35,7 +35,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       <section id="projects-hero-banner" className="relative h-72 sm:h-96 w-full flex items-center justify-center overflow-hidden">
         <img
           src={BRAND_ASSETS.projectsBanner}
-          alt="Connecting Hearts Projects Banner"
+          alt="CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Projects Banner"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-purple-950/60 to-black/50" />

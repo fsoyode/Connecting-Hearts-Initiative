@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PageId } from '../types';
-import { BRAND_ASSETS, CONTACT_INFO } from '../data/organizationData';
+import { BRAND_ASSETS, CONTACT_INFO, REGISTRATION_INFO } from '../data/organizationData';
 import {
   Send,
   Mail,
@@ -10,7 +10,8 @@ import {
   CheckCircle2,
   Clock,
   HeartHandshake,
-  MessageSquare
+  MessageSquare,
+  ShieldCheck
 } from 'lucide-react';
 
 interface ContactPageProps {
@@ -65,8 +66,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, showToast 
 
   const buildMailtoUrl = () => {
     const fullName = `${formState.firstName.trim()} ${formState.lastName.trim()}`.trim();
-    const mailSubject = `[CHI Inquiry] ${formState.subject} - from ${fullName}`;
-    const mailBody = `Hello Connecting Hearts Initiative Team,
+    const mailSubject = `[Inquiry] ${formState.subject} - from ${fullName}`;
+    const mailBody = `Hello CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Team,
 
 I am writing to you through the website contact form:
 
@@ -80,7 +81,7 @@ MESSAGE:
 ${formState.message.trim()}
 --------------------------------------------------
 
-Sent via Connecting Hearts Initiative Portal for follow-up and correspondence.`;
+Sent via CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Portal for follow-up and correspondence.`;
 
     return `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
   };
@@ -141,7 +142,7 @@ Sent via Connecting Hearts Initiative Portal for follow-up and correspondence.`;
       <section id="contact-hero-banner" className="relative h-72 sm:h-96 w-full flex items-center justify-center overflow-hidden">
         <img
           src={BRAND_ASSETS.contactBanner}
-          alt="Connecting Hearts Contact Banner"
+          alt="CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Contact Banner"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-purple-950/60 to-black/50" />
@@ -356,7 +357,7 @@ Sent via Connecting Hearts Initiative Portal for follow-up and correspondence.`;
                       >
                         Privacy Policy
                       </a>{' '}
-                      and consent to Connecting Hearts Initiative processing my information to respond to this message.
+                      and consent to CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE processing my information to respond to this message.
                     </span>
                   </label>
                   {errors.agreePrivacy && (
@@ -463,6 +464,30 @@ Sent via Connecting Hearts Initiative Portal for follow-up and correspondence.`;
               <div className="pt-2 border-t border-purple-100 flex items-center gap-2 text-xs text-purple-800 font-semibold">
                 <HeartHandshake className="w-3.5 h-3.5 text-pink-600" />
                 <span>Appointments recommended for personal consultations.</span>
+              </div>
+            </div>
+
+            {/* CAC Registration Verification Card */}
+            <div className="p-6 rounded-3xl bg-gradient-to-br from-purple-50 via-white to-pink-50/40 border-2 border-purple-200/90 shadow-md space-y-3 relative overflow-hidden">
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-purple-600 to-indigo-600" />
+              <div className="flex items-center gap-2 text-purple-950 font-bold text-sm">
+                <ShieldCheck className="w-4 h-4 text-purple-700" />
+                <span>Corporate Affairs Commission (CAC) Details</span>
+              </div>
+              <div className="space-y-2 text-xs text-slate-700">
+                <div className="flex justify-between items-center py-1 border-b border-purple-100">
+                  <span className="text-slate-500">CAC Registration Date:</span>
+                  <span className="font-semibold text-slate-900">{REGISTRATION_INFO.cacRegistrationDate}</span>
+                </div>
+                <div className="flex justify-between items-center py-1 border-b border-purple-100">
+                  <span className="text-slate-500">Registration Number:</span>
+                  <span className="font-mono font-bold text-purple-900 bg-purple-100/70 px-2 py-0.5 rounded border border-purple-200">
+                    {REGISTRATION_INFO.registrationNumber}
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-500 pt-1 leading-relaxed">
+                  Registered as an Incorporated Trustees Non-Governmental Organization in the Federal Republic of Nigeria.
+                </p>
               </div>
             </div>
           </div>

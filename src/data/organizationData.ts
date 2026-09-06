@@ -1,4 +1,4 @@
-import { Trustee, ProjectItem, BankAccount } from '../types';
+import { Trustee, ProjectItem, BankAccount, StatItem } from '../types';
 import videoThumbnailImg from '../assets/images/video_thumbnail_1788041270464.jpg';
 
 export const BRAND_ASSETS = {
@@ -13,9 +13,22 @@ export const BRAND_ASSETS = {
   contactBanner: 'https://res.cloudinary.com/cxmj9bhs/image/upload/v1787952853/H3.png',
 };
 
+export const MISSION_STATEMENT =
+  'To promote sustainable human development by connecting women to knowledge, experiences, and resources that empower them to improve their quality of life and create positive change in their families and communities.';
+
+export const REGISTRATION_INFO = {
+  cacRegistrationDate: 'December 8, 2011',
+  registrationNumber: 'RC 48906',
+  legalName: 'CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE',
+  regulatoryBody: 'Corporate Affairs Commission (CAC), Federal Republic of Nigeria'
+};
+
 export const CONTACT_INFO = {
-  orgName: 'Connecting Hearts of Women for Positive Change Initiative (CHI)',
+  orgName: 'CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE',
+  fullName: 'CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE',
   centreName: 'BLOOMING DAMES CENTRE',
+  cacRegistrationDate: 'December 8, 2011',
+  registrationNumber: 'RC 48906',
   address: '6, Oshun Close, Old Bodija, Ibadan, Oyo State, Nigeria.',
   phones: ['0802 323 6874', '0703 743 0434', '0805 635 4859'],
   primaryPhone: '0802 323 6874',
@@ -33,7 +46,7 @@ export const CONTACT_INFO = {
 
 export const BANK_ACCOUNTS: BankAccount[] = [
   {
-    name: 'Connecting Hearts of Women for Positive Change Initiative',
+    name: 'CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE',
     bank: 'Guaranty Trust Bank (GTBank)',
     accountNumber: '0122991391',
     currency: 'NGN'
@@ -46,10 +59,43 @@ export const BANK_ACCOUNTS: BankAccount[] = [
   }
 ];
 
-export const STATS = [
-  { label: 'Projects Executed', value: 78, icon: 'Award', suffix: '+' },
-  { label: 'Ladies of Honor Rebuilt', value: 119, icon: 'Heart', suffix: '+' },
-  { label: 'Schools Visited & Empowered', value: 35, icon: 'GraduationCap', suffix: '+' }
+export const STATS: StatItem[] = [
+  {
+    id: 'conferences-retreats',
+    category: 'Projects Executed',
+    label: "Conferences, Retreats & Webinars",
+    value: 15,
+    suffix: '',
+    description: "15 Editions of Women's Conference, Retreats and Community Webinar",
+    icon: 'Sparkles'
+  },
+  {
+    id: 'brothel-outreaches',
+    category: 'Projects Executed',
+    label: 'Medical & Brothel Outreaches',
+    value: 20,
+    suffix: '',
+    description: '20 Medical and evangelistic outreach to various brothels',
+    icon: 'Award'
+  },
+  {
+    id: 'ladies-of-honour',
+    category: 'Impact Reached',
+    label: 'Ladies of Honour Reached',
+    value: 275,
+    suffix: '+',
+    description: '275+ Ladies of Honour reached with rehabilitation, trauma care, and faith',
+    icon: 'Heart'
+  },
+  {
+    id: 'schools-visited',
+    category: 'Education Outreach',
+    label: 'Schools Visited',
+    value: 12,
+    suffix: '',
+    description: '12 Secondary schools visited for life skills, mentoring, and climate projects',
+    icon: 'GraduationCap'
+  }
 ];
 
 export const TRUSTEES: Trustee[] = [
@@ -61,7 +107,7 @@ export const TRUSTEES: Trustee[] = [
     bio: [
       'Abimbola Okutinyang is a visionary leader, entrepreneur, mentor, author, and passionate lover of God with over 30 years of experience spanning business leadership, creative enterprise, entrepreneurship, and social impact. She is the Chief Operating Officer of Bims Living Gardens, a reputable horticultural, event styling, and event experience company recognized for creativity, excellence, and transformational event experiences.',
       'With over three decades of professional and entrepreneurial experience, she has built strong expertise in operations management, creative direction, event experience management, business development, leadership, and community transformation. She is also a Certified Balloon Artist through the Qualatex Balloon Network and has completed executive and entrepreneurial development programs at Lagos Business School and Pan-Atlantic University under the Goldman Sachs Women’s Scholarship for Women Entrepreneurs.',
-      'Abimbola is the Founder and Executive Director of Connecting Hearts of Women for Positive Change Initiative (CHI) and Co-founder of BloomingDames Centre, organizations committed to women’s empowerment, rehabilitation, and sustainable reintegration initiatives for vulnerable women.',
+      'Abimbola is the Founder and Executive Director of CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE and Co-founder of BloomingDames Centre, organizations committed to women’s empowerment, rehabilitation, and sustainable reintegration initiatives for vulnerable women.',
       'A respected speaker and transformational mentor, she is passionate about mindset transformation, faith-driven leadership, entrepreneurship, resilience, and purposeful living. She is the author of Green Living and continues to inspire individuals and communities through her leadership, mentorship, and commitment to meaningful impact.',
       'She is happily married with three children.'
     ]
@@ -170,20 +216,15 @@ export const PROJECTS: ProjectItem[] = [
     description: 'The goal of the project is to promote the planting of economic trees to address environmental problems and provide sustainable ecological and nutritional benefits in 12 secondary schools across Oyo State.',
     funders: 'GEF / SGP / UNDP / CHI',
     stats: [
-      { label: 'Pupils with Potable Water Access', value: '9,600' },
-      { label: 'Mitigation Awareness Increase', value: '10%' },
-      { label: 'Income from Propagated Trees', value: '₦75,000' },
-      { label: 'Trees Planted for Shade & Pure Air', value: '6,000' },
-      { label: 'Climate Change Clubs Established', value: '12 Clubs' },
-      { label: 'Nutritional Fruit Supply', value: '12 Schools' }
+      { label: 'Secondary Schools Reached', value: '12' },
+      { label: 'Climate Change Clubs Established', value: '12' },
+      { label: 'Participating School Communities', value: '12' }
     ],
     highlights: [
-      '9,600 pupils in 12 schools gained access to potable water infrastructure.',
-      '10% measurable increase in student awareness of climate change mitigation strategies.',
-      'Generation of ₦75,000 in school revenue from selling propagated seedlings.',
-      '6,000 economic trees planted to serve as windbreakers, shade, and natural air purifiers.',
-      'Establishment of 12 active student Climate Change Clubs to guarantee ongoing tree care.',
-      'Fresh fruit crops to fulfill dietary and nutritional needs of attending students.'
+      '12 secondary schools across Ibadan South East Local Government actively engaged.',
+      'Establishment of 12 student Climate Change Clubs to champion environmental stewardship.',
+      'Economic tree planting and environmental sustainability education integrated into school communities.',
+      'Collaboration with international and national development partners (GEF / SGP / UNDP / CHI).'
     ]
   },
   {

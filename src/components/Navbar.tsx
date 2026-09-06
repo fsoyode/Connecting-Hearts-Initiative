@@ -58,24 +58,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               id="brand-logo-link"
               href="index.html"
               onClick={(e) => handleLinkClick(e, 'home')}
-              className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-purple-400 rounded-lg p-1"
-              aria-label="Connecting Hearts Initiative Home"
+              className="flex items-center group focus:outline-none focus:ring-2 focus:ring-purple-400 rounded-full p-1 transition-transform"
+              aria-label="CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Home"
             >
-              <div className="relative w-12 h-12 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-purple-600 via-pink-500 to-amber-400 shadow-md group-hover:scale-105 transition-transform duration-300">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-purple-600 via-pink-500 to-amber-400 shadow-md group-hover:scale-105 transition-transform duration-300 shrink-0">
                 <img
                   src={BRAND_ASSETS.logo}
-                  alt="Connecting Hearts Initiative Logo"
+                  alt="CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Logo"
                   className="w-full h-full object-cover rounded-full bg-white"
                   referrerPolicy="no-referrer"
                 />
-              </div>
-              <div className="flex flex-col">
-                <span className={`font-display font-bold text-base sm:text-lg tracking-tight transition-colors ${isDarkHeader ? 'text-white' : 'text-slate-900 group-hover:text-purple-700'}`}>
-                  Connecting Hearts
-                </span>
-                <span className={`text-xs tracking-wider uppercase font-medium ${isDarkHeader ? 'text-purple-200' : 'text-purple-600'}`}>
-                  Initiative
-                </span>
               </div>
             </a>
           </div>

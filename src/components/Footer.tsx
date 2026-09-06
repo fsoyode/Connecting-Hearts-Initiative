@@ -1,7 +1,7 @@
 import React from 'react';
 import { PageId } from '../types';
-import { BRAND_ASSETS, CONTACT_INFO } from '../data/organizationData';
-import { Heart, MapPin, Phone, Mail, Globe, ExternalLink, ArrowRight } from 'lucide-react';
+import { BRAND_ASSETS, CONTACT_INFO, REGISTRATION_INFO } from '../data/organizationData';
+import { Heart, MapPin, Phone, Mail, Globe, ExternalLink, ArrowRight, ShieldCheck } from 'lucide-react';
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
@@ -23,31 +23,34 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-12">
-          {/* Col 1: Brand Info */}
+          {/* Col 1: Brand Info & CAC Registration */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <img
                 src={BRAND_ASSETS.logo}
-                alt="Connecting Hearts Initiative"
-                className="w-12 h-12 rounded-full object-cover p-0.5 bg-white shadow-md"
+                alt="CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Logo"
+                className="w-12 h-12 rounded-full object-cover p-0.5 bg-white shadow-md shrink-0"
                 referrerPolicy="no-referrer"
               />
               <div>
-                <h3 className="font-display font-bold text-lg text-white tracking-tight">
-                  Connecting Hearts
+                <h3 className="font-display font-bold text-sm sm:text-base text-white tracking-tight uppercase">
+                  Connecting Hearts of Women
                 </h3>
-                <p className="text-xs uppercase tracking-wider text-amber-300 font-semibold">
-                  Initiative
+                <p className="text-[11px] sm:text-xs uppercase tracking-wider text-amber-300 font-semibold">
+                  For Positive Change Initiative
                 </p>
               </div>
             </div>
             <p className="text-sm text-slate-300 leading-relaxed">
               Empowering women and girls to overcome difficult and exploitative circumstances, rebuild their lives with dignity, strengthen faith in God, and launch sustainable livelihoods.
             </p>
-            <div className="pt-1">
-              <span className="inline-flex items-center gap-1.5 text-xs text-purple-200 bg-purple-900/50 px-3 py-1 rounded-full border border-purple-700/40">
-                <Heart className="w-3 h-3 text-pink-400" />
-                <span>CAC Registered Since 2011</span>
+            <div className="pt-2 flex flex-col gap-2">
+              <span className="inline-flex items-center gap-2 text-xs text-purple-200 bg-purple-900/70 px-3 py-1.5 rounded-xl border border-purple-700/50 w-fit">
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>CAC Reg Date: <strong>{REGISTRATION_INFO.cacRegistrationDate}</strong></span>
+              </span>
+              <span className="inline-flex items-center gap-2 text-xs text-purple-200 bg-purple-900/70 px-3 py-1.5 rounded-xl border border-purple-700/50 w-fit">
+                <span>Registration Number: <strong className="text-amber-300 font-mono font-bold">{REGISTRATION_INFO.registrationNumber}</strong></span>
               </span>
             </div>
           </div>
@@ -188,7 +191,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-purple-900/50 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p id="copyright-text">
-            © {currentYear} <span className="text-slate-200">www.connectingheartsinitiative.org</span>. All rights reserved.
+            © {currentYear} <span className="text-slate-200">CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE</span> (CAC Reg No: {REGISTRATION_INFO.registrationNumber} • Registered: {REGISTRATION_INFO.cacRegistrationDate}). All rights reserved.
           </p>
           <p id="credit-text" className="flex items-center gap-1">
             <span>Website designed and created by</span>

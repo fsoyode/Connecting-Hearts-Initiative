@@ -1,7 +1,7 @@
 import React from 'react';
 import { PageId } from '../types';
-import { BRAND_ASSETS, TRUSTEES, ADVISORY_BOARD } from '../data/organizationData';
-import { Heart, Compass, Target, Users, Sparkles, Instagram, Linkedin, Facebook, Mail, Phone, ExternalLink } from 'lucide-react';
+import { BRAND_ASSETS, TRUSTEES, ADVISORY_BOARD, REGISTRATION_INFO } from '../data/organizationData';
+import { Heart, Compass, Target, Users, Sparkles, Instagram, Linkedin, Facebook, Mail, Phone, ExternalLink, ShieldCheck } from 'lucide-react';
 
 interface AboutPageProps {
   onNavigate: (page: PageId) => void;
@@ -17,7 +17,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       <section id="about-hero-banner" className="relative h-72 sm:h-96 w-full flex items-center justify-center overflow-hidden">
         <img
           src={BRAND_ASSETS.aboutBanner}
-          alt="Connecting Hearts Initiative Banner"
+          alt="CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE Banner"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-purple-950/60 to-black/50" />
@@ -60,14 +60,39 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </div>
             <div className="space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed font-light">
               <p>
-                <strong className="text-purple-950 font-semibold">Connecting Hearts of Women for Positive Change Initiative</strong> (aka <strong className="text-purple-950 font-semibold">Connecting Hearts Initiative / CHI</strong>) started informally about 15 years ago, when the visioner had a burden to see women excel in life and fulfill their God-given potential irrespective of the challenges they were facing.
+                <strong className="text-purple-950 font-semibold">CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE</strong> started informally about 15 years ago, when the visioner had a burden to see women excel in life and fulfill their God-given potential irrespective of the challenges they were facing.
               </p>
               <p>
-                She invited her friends to join in praying, and this gave birth to the first Connecting Hearts women's conference in 2010. The organization was formally registered in 2011 with the Corporate Affairs Commission of Nigeria.
+                She invited her friends to join in praying, and this gave birth to the first Connecting Hearts women's conference in 2010. The organization was formally registered with the Corporate Affairs Commission (CAC) of the Federal Republic of Nigeria on <strong>December 8, 2011</strong> under Registration Number <strong>RC 48906</strong>.
               </p>
               <p>
-                Since then, CHI has evolved into a vital beacon of faith, rehabilitation, environmental stewardship, and sustainable enterprise across Nigeria, directly impacting hundreds of vulnerable women, survivors, and secondary school pupils.
+                Since then, the organization has evolved into a vital beacon of faith, rehabilitation, environmental stewardship, and sustainable enterprise across Nigeria, directly impacting hundreds of vulnerable women, survivors, and secondary school pupils.
               </p>
+            </div>
+
+            {/* Official CAC Registration Credentials Badge */}
+            <div className="mt-8 p-5 rounded-2xl bg-gradient-to-r from-purple-50 via-pink-50/50 to-white border-2 border-purple-200/90 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-purple-700 text-white flex items-center justify-center shrink-0 shadow-md">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm sm:text-base">
+                    Corporate Affairs Commission (CAC) Registered
+                  </h4>
+                  <p className="text-xs text-slate-600">
+                    Official Registered Non-Governmental Organization • Federal Republic of Nigeria
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 text-xs">
+                <span className="font-mono bg-white px-3 py-1.5 rounded-lg border border-purple-200 text-purple-900 font-bold tracking-wide shadow-sm">
+                  {REGISTRATION_INFO.registrationNumber}
+                </span>
+                <span className="text-slate-700 font-medium bg-purple-100/70 px-3 py-1.5 rounded-lg border border-purple-200">
+                  Registered: {REGISTRATION_INFO.cacRegistrationDate}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -87,7 +112,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   Mission
                 </h3>
                 <p className="text-slate-700 text-base leading-relaxed">
-                  To promote sustainable human development of youth and women, by connecting them to knowledge, experience, and resources necessary to improve their quality of life and environment.
+                  To promote sustainable human development by connecting women to knowledge, experiences, and resources that empower them to improve their quality of life and create positive change in their families and communities.
                 </p>
               </div>
               <div className="mt-8 pt-4 border-t border-pink-100 flex items-center gap-2 text-xs text-pink-700 font-bold uppercase tracking-wider">

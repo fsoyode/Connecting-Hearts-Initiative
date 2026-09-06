@@ -41,7 +41,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
               1. Introduction
             </h2>
             <p>
-              Welcome to <strong>Connecting Hearts of Women for Positive Change Initiative ("Connecting Hearts Initiative", "CHI", "we", "our", or "us")</strong>. We operate the official website located at <span className="text-purple-700 font-semibold">www.connectingheartsinitiative.org</span> and manage rehabilitation, education, and community initiatives including the Blooming Dames Centre.
+              Welcome to <strong>CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE ("we", "our", or "us")</strong>. We operate the official website located at <span className="text-purple-700 font-semibold">www.connectingheartsinitiative.org</span> and manage rehabilitation, education, and community initiatives including the Blooming Dames Centre.
             </p>
             <p>
               We are committed to protecting the privacy, personal information, and dignity of our website visitors, donors, volunteers, program participants, and partners. This Privacy Policy details how we collect, handle, protect, and process information when you interact with our website, forms, and services.
@@ -235,7 +235,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
             </p>
             <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-sm text-slate-700">
               <p className="font-semibold text-slate-900">
-                Connecting Hearts of Women for Positive Change Initiative (CHI)
+                CONNECTING HEARTS OF WOMEN FOR POSITIVE CHANGE INITIATIVE
               </p>
               <p>Blooming Dames Centre, 6, Oshun Close, Old Bodija, Ibadan, Oyo State, Nigeria.</p>
               <p>

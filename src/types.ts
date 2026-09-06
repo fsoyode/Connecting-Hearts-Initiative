@@ -34,3 +34,13 @@ export interface BankAccount {
   accountNumber: string;
   currency?: string;
 }
+
+export interface StatItem {
+  id: string;
+  category: string;
+  label: string;
+  value: number;
+  suffix?: string;
+  description: string;
+  icon: 'Award' | 'Heart' | 'GraduationCap' | 'Sparkles' | 'Users' | 'Activity';
+}
