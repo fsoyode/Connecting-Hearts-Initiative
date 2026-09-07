@@ -44,3 +44,31 @@ export interface StatItem {
   description: string;
   icon: 'Award' | 'Heart' | 'GraduationCap' | 'Sparkles' | 'Users' | 'Activity';
 }
+
+export interface StrategicObjective {
+  number: number;
+  title: string;
+  description: string;
+}
+
+export interface CoreValueItem {
+  letter: string;
+  title: string;
+  description: string;
+  gradient?: string;
+}
+
+export interface ActivitySDGItem {
+  id: string;
+  activityTitle: string;
+  activitySummary: string;
+  focusAreas: string[];
+  sdgNumber: number;
+  sdgName: string;
+  sdgDescription: string;
+  sdgBadgeColor: string;
+  sdgBgLight: string;
+  sdgBorder: string;
+  iconName: string;
+  programmes: string[];
+}

@@ -1,4 +1,4 @@
-import { Trustee, ProjectItem, BankAccount, StatItem } from '../types';
+import { Trustee, ProjectItem, BankAccount, StatItem, StrategicObjective, CoreValueItem, ActivitySDGItem } from '../types';
 import videoThumbnailImg from '../assets/images/video_thumbnail_1788041270464.jpg';
 
 export const BRAND_ASSETS = {
@@ -13,8 +13,202 @@ export const BRAND_ASSETS = {
   contactBanner: 'https://res.cloudinary.com/cxmj9bhs/image/upload/v1787952853/H3.png',
 };
 
+export const VISION_STATEMENT =
+  'A world where every woman is empowered to thrive, lead, and create lasting positive change in her family, community, and society.';
+
 export const MISSION_STATEMENT =
   'To promote sustainable human development by connecting women to knowledge, experiences, and resources that empower them to improve their quality of life and create positive change in their families and communities.';
+
+export const STRATEGIC_OBJECTIVES: StrategicObjective[] = [
+  {
+    number: 1,
+    title: 'Knowledge & Education',
+    description:
+      'Connect women with faith-based and relevant knowledge, information, training, and learning opportunities.'
+  },
+  {
+    number: 2,
+    title: 'Mentorship & Experience Sharing',
+    description:
+      'Create platforms where women can learn from the experiences, wisdom, and expertise of others.'
+  },
+  {
+    number: 3,
+    title: 'Economic Empowerment',
+    description:
+      'Support women with skills, entrepreneurship opportunities, financial literacy, and access to resources.'
+  },
+  {
+    number: 4,
+    title: 'Leadership Development',
+    description:
+      'Equip women to become confident leaders and positive influencers in their homes, workplaces, communities, and society.'
+  },
+  {
+    number: 5,
+    title: 'Well-being & Quality of Life',
+    description:
+      'Promote initiatives that support the overall well-being, dignity, confidence, and resilience of women.'
+  },
+  {
+    number: 6,
+    title: 'Community Development',
+    description:
+      'Encourage women to use their knowledge and resources to contribute to sustainable development within their communities.'
+  },
+  {
+    number: 7,
+    title: 'Networking & Collaboration',
+    description:
+      'Build meaningful connections among women, organisations, professionals, institutions, and resource partners.'
+  }
+];
+
+export const CORE_VALUES_HEART: CoreValueItem[] = [
+  {
+    letter: 'H',
+    title: 'Hope',
+    description:
+      'We inspire women to believe in God, the One who gives hope and the ability to embrace new possibilities for a better future.',
+    gradient: 'from-purple-600 to-indigo-600'
+  },
+  {
+    letter: 'E',
+    title: 'Empowerment & Environment',
+    description:
+      'We empower women with knowledge, skills, and resources while promoting environmental responsibility and sustainability.',
+    gradient: 'from-emerald-600 to-teal-600'
+  },
+  {
+    letter: 'A',
+    title: 'Accountability',
+    description:
+      'We promote integrity, responsibility, transparency, and excellence in all we do.',
+    gradient: 'from-blue-600 to-indigo-600'
+  },
+  {
+    letter: 'R',
+    title: 'Respect',
+    description:
+      'We value the dignity, uniqueness, experiences, and contributions of every woman, while promoting respect for the environment.',
+    gradient: 'from-pink-600 to-rose-600'
+  },
+  {
+    letter: 'T',
+    title: 'Transformation',
+    description:
+      'We are committed to creating lasting change in the lives of women, their families, and their communities.',
+    gradient: 'from-amber-500 to-orange-600'
+  }
+];
+
+export const CORE_VALUES = CORE_VALUES_HEART;
+
+export const CORE_ACTIVITIES_SDGS: ActivitySDGItem[] = [
+  {
+    id: 'sdg-1-no-poverty',
+    activityTitle: 'Poverty Reduction & Livelihood Support',
+    activitySummary:
+      'Equipping economically vulnerable women, single mothers, and brothel survivors with vocational trades, startup equipment, financial literacy, and cooperative saving structures.',
+    focusAreas: ['Poverty reduction and livelihood support', 'Economic empowerment', 'Vocational skills acquisition'],
+    sdgNumber: 1,
+    sdgName: 'No Poverty',
+    sdgDescription: 'End poverty in all its forms everywhere through sustainable economic livelihood pathways.',
+    sdgBadgeColor: 'bg-[#E5243B] text-white',
+    sdgBgLight: 'from-red-50/90 to-rose-50/50',
+    sdgBorder: 'border-red-200',
+    iconName: 'Coins',
+    programmes: [
+      'Vocational training in catering, fashion design, event styling, and cosmetology',
+      'Free equipment starter kits and business launch mentoring for graduates',
+      'Financial inclusion coaching and cooperative savings networks'
+    ]
+  },
+  {
+    id: 'sdg-3-good-health',
+    activityTitle: 'Health & Well-being Interventions',
+    activitySummary:
+      'Delivering vital medical care, clinical tests, trauma-informed counseling, mental health restoration, and wellness support for marginalized women and red-light community residents.',
+    focusAreas: ['Health and well-being', 'Trauma-informed psychosocial care', 'Medical evangelism'],
+    sdgNumber: 3,
+    sdgName: 'Good Health and Well-being',
+    sdgDescription: 'Ensure healthy lives and promote well-being for all at all ages with specialized trauma recovery.',
+    sdgBadgeColor: 'bg-[#4C9F38] text-white',
+    sdgBgLight: 'from-emerald-50/90 to-green-50/50',
+    sdgBorder: 'border-emerald-200',
+    iconName: 'Activity',
+    programmes: [
+      '20 Medical and evangelistic field outreaches to brothels with free pharmaceuticals',
+      'Trauma recovery and psychosocial rehabilitation at Blooming Dames Centre',
+      'Maternal health, hygiene kits distribution, and emotional resilience workshops'
+    ]
+  },
+  {
+    id: 'sdg-5-gender-equality',
+    activityTitle: "Gender Equality & Women's Empowerment",
+    activitySummary:
+      'Fostering women’s leadership, restoring self-worth to survivors of commercial sexual exploitation, and advocating for gender equity across society and families.',
+    focusAreas: ["Gender equality and women's empowerment", 'Leadership development', 'Rights advocacy'],
+    sdgNumber: 5,
+    sdgName: 'Gender Equality',
+    sdgDescription: 'Achieve gender equality and empower all women and girls to lead and thrive.',
+    sdgBadgeColor: 'bg-[#FF3A21] text-white',
+    sdgBgLight: 'from-orange-50/90 to-rose-50/50',
+    sdgBorder: 'border-orange-200',
+    iconName: 'Users',
+    programmes: [
+      '15 Editions of Women’s Conference, retreats, and community empowerment webinars',
+      '275+ Ladies of Honour reached with trauma care, life skills, and spiritual mentoring',
+      'Advocacy against gender-based violence, sexual exploitation, and social stigma'
+    ]
+  },
+  {
+    id: 'sdg-13-climate-action',
+    activityTitle: 'Climate Change Adaptation, Environmental Sustainability & Tree Planting',
+    activitySummary:
+      'Promoting climate change adaptation, environmental sustainability, tree planting, and ecological stewardship through education and community mobilization.',
+    focusAreas: [
+      'Climate change adaptation',
+      'Environmental sustainability',
+      'Tree planting and environmental restoration'
+    ],
+    sdgNumber: 13,
+    sdgName: 'Climate Action',
+    sdgDescription: 'Take urgent action to combat climate change, environmental degradation, and biodiversity loss.',
+    sdgBadgeColor: 'bg-[#3F7E44] text-white',
+    sdgBgLight: 'from-teal-50/90 to-emerald-50/50',
+    sdgBorder: 'border-teal-200',
+    iconName: 'TreePine',
+    programmes: [
+      'Tree planting and environmental clubs across 12 visited secondary schools',
+      'Publication and community adoption of the "Green Living" environmental guidebook',
+      'Horticultural skills, climate-smart gardening, and clean community campaigns'
+    ]
+  },
+  {
+    id: 'sdg-17-partnerships',
+    activityTitle: 'Education, Knowledge Development & Partnerships for the Goals',
+    activitySummary:
+      'Cultivating multi-sectoral partnerships and educational initiatives with NGOs, faith institutions, health workers, and mentors to scale positive change.',
+    focusAreas: [
+      'Education and knowledge development',
+      'Partnerships and collaboration',
+      'Mentorship & experience sharing'
+    ],
+    sdgNumber: 17,
+    sdgName: 'Partnerships for the Goals',
+    sdgDescription: 'Strengthen the means of implementation and revitalize multi-stakeholder partnerships.',
+    sdgBadgeColor: 'bg-[#19486A] text-white',
+    sdgBgLight: 'from-indigo-50/90 to-purple-50/50',
+    sdgBorder: 'border-indigo-200',
+    iconName: 'Handshake',
+    programmes: [
+      'Strategic alliance with Pan African Purpose-Driven Women Initiative (PAPDWI)',
+      'Collaborative medical volunteers, legal advocates, and corporate mentor networks',
+      'School-based life-planning and values orientation workshops'
+    ]
+  }
+];
 
 export const REGISTRATION_INFO = {
   cacRegistrationDate: 'December 8, 2011',
@@ -114,9 +308,9 @@ export const TRUSTEES: Trustee[] = [
   },
   {
     id: 'smith-atinuke',
-    name: 'Mrs. Smith Atinuke',
+    name: 'Dr. (Mrs.) Smith Atinuke',
     role: 'Trustee & Women Empowerment Advocate',
-    image: 'https://res.cloudinary.com/cxmj9bhs/image/upload/v1787950318/Tinu_Smith.jpg',
+    image: 'https://res.cloudinary.com/cxmj9bhs/image/upload/v1788739251/Dr._Tinuke_Smith.jpg',
     bio: [
       'Dr. Tinu Smith is a multiple award-winning Nigerian-based fashion designer, and the Chief Executive Officer of Datina Designs Fashion House and Fashion School.',
       'She has managed her fashion designing business for over 30 years. She manages Datina Designs Fashion Retail outlet stores in Ibadan and Lagos Nigeria, which showcases her unique clothing line and her two brand labels Datina Designs and Tinu Smith.',
@@ -181,18 +375,6 @@ export const ADVISORY_BOARD = [
   { name: 'Mrs. Bunmi Apampa', role: 'Advisory Board Member' },
   { name: 'Dr. Yemi Falayajo', role: 'Advisory Board Member' },
   { name: 'Mrs. Ajuma Madojemu', role: 'Advisory Board Member' }
-];
-
-export const CORE_VALUES = [
-  { letter: 'G', word: 'Godliness', desc: 'Anchoring every initiative in unwavering reverence for God and moral integrity.' },
-  { letter: 'R', word: 'Reverence', desc: 'Honoring human life, divine purpose, and the sanctity of every woman’s journey.' },
-  { letter: 'A', word: 'Accountability', desc: 'Maintaining total transparency and stewardship in our resources and actions.' },
-  { letter: 'C', word: 'Collaboration & Confidentiality', desc: 'Working together in trusted unity while safeguarding the privacy and safety of all women.' },
-  { letter: 'E', word: 'Equity', desc: 'Ensuring fair access to opportunities, resources, and justice for every vulnerable individual.' },
-  { letter: 'S', word: 'Safety', desc: 'Providing safe, trauma-informed physical and emotional spaces for healing.' },
-  { letter: 'E', word: 'Empowerment', desc: 'Equipping women with sustainable vocational, financial, and leadership capacities.' },
-  { letter: 'E', word: 'Empathy', desc: 'Walking alongside women with genuine compassion, understanding, and love.' },
-  { letter: 'D', word: 'Dignity', desc: 'Restoring honor, self-worth, and identity to every life we touch.' }
 ];
 
 export const TRANSFORMATION_STORY = {

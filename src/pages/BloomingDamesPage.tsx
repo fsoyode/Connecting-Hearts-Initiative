@@ -134,7 +134,7 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
       </section>
 
       {/* =========================================================================
-          CORE VALUES — "GRACE SEED" ACRONYM
+          CORE VALUES — THE HEART FRAMEWORK
          ========================================================================= */}
       <section id="values-section" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f9f2fe] via-[#f4e8fa] to-[#fcfaff] border-y border-purple-100">
         <div className="max-w-6xl mx-auto space-y-12">
@@ -144,29 +144,29 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
               <span>Our Guiding Principles</span>
             </div>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-              Core Values — GRACE SEED
+              Core Values — The HEART Framework
             </h2>
             <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-light">
-              Every counseling session, training module, and community outreach is rooted in our foundational nine-pillar framework.
+              Every counseling session, training module, and community outreach is rooted in our foundational HEART values.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {CORE_VALUES.map((val, idx) => (
               <div
                 key={idx}
                 id={`val-card-${idx}`}
-                className="p-6 rounded-3xl bg-white border border-purple-200/80 shadow-md hover:border-purple-400 hover:shadow-xl transition-all hover:scale-[1.02] flex items-start gap-4 group"
+                className="p-6 rounded-3xl bg-white border border-purple-200/80 shadow-md hover:border-purple-400 hover:shadow-xl transition-all hover:scale-[1.02] flex flex-col justify-between group"
               >
-                <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 flex items-center justify-center font-display font-black text-2xl text-white shrink-0 shadow-md shadow-purple-600/30 group-hover:scale-105 transition-transform">
-                  {val.letter}
-                </div>
                 <div>
+                  <div className={`w-13 h-13 rounded-2xl bg-gradient-to-tr ${val.gradient || 'from-purple-600 via-pink-600 to-amber-500'} flex items-center justify-center font-display font-black text-2xl text-white mb-4 shadow-md shadow-purple-600/30 group-hover:scale-105 transition-transform`}>
+                    {val.letter}
+                  </div>
                   <h3 className="font-display font-bold text-lg text-slate-900 group-hover:text-purple-900 transition-colors">
-                    {val.word}
+                    {val.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed font-light">
-                    {val.desc}
+                  <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-light">
+                    {val.description}
                   </p>
                 </div>
               </div>

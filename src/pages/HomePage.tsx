@@ -138,9 +138,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
           aria-hidden="true"
         />
 
-        {/* Lower Left Hero Content - Constrained to 1/3 max width to keep video prominent */}
+        {/* Lower Left Hero Content - Constrained to ~1/3 max width to keep video prominent */}
         <div className="relative z-20 max-w-7xl mx-auto w-full">
-          <div className="w-full max-w-xs sm:max-w-sm lg:max-w-[32%] text-left space-y-2.5">
+          <div className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-[34%] text-left space-y-2.5">
             {/* Organization Mini Badge & Title - Direct over video with no background card */}
             <div id="hero-title-content" className="space-y-1.5">
               {/* Organization Mini Badge */}
@@ -156,12 +156,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, showToast }) => 
                 </span>
               </div>
 
-              {/* Title - Scaled down and arranged in two balanced, natural lines constrained within 1/3 of the Hero section */}
-              <h1 className="font-display tracking-tight leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] uppercase">
-                <span className="block font-extrabold text-sm sm:text-base md:text-lg text-white">
+              {/* Title - Increased font size for first line and distinctive golden-amber color for second line */}
+              <h1 className="font-display tracking-tight leading-tight sm:leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] uppercase">
+                <span className="block font-black text-base sm:text-lg md:text-xl lg:text-2xl text-white tracking-tight">
                   CONNECTING HEARTS OF WOMEN
                 </span>
-                <span className="block font-bold text-xs sm:text-sm md:text-base text-purple-100 mt-0.5">
+                <span className="block font-extrabold text-xs sm:text-sm md:text-base lg:text-lg text-amber-300 mt-1 tracking-wider drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
                   FOR POSITIVE CHANGE INITIATIVE
                 </span>
               </h1>
