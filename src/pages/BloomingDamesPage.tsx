@@ -6,7 +6,9 @@ import {
   TRANSFORMATION_STORY,
   BANK_ACCOUNTS,
   CONTACT_INFO,
-  URGENT_NEEDS
+  URGENT_NEEDS,
+  VISION_STATEMENT,
+  MISSION_STATEMENT
 } from '../data/organizationData';
 import {
   Heart,
@@ -98,13 +100,13 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-4">
                 Vision
               </h2>
-              <p className="text-slate-700 text-base sm:text-lg leading-relaxed font-light">
-                A world where every woman escaping harmful and exploitative circumstances is empowered to reclaim her dignity and thrive in a dignified, sustainable livelihood.
-              </p>
+              <blockquote className="text-slate-700 text-base sm:text-lg leading-relaxed font-light italic border-l-4 border-purple-400 pl-4 py-1">
+                «{VISION_STATEMENT}»
+              </blockquote>
             </div>
             <div className="mt-8 pt-4 border-t border-purple-100 text-xs text-purple-700 font-bold uppercase tracking-wider flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>Sanctuary • Healing • Independent Future</span>
+              <Sparkles className="w-3.5 h-3.5 text-purple-600" />
+              <span>Empower • Thrive • Lead • Lasting Change</span>
             </div>
           </div>
 
@@ -121,13 +123,13 @@ export const BloomingDamesPage: React.FC<BloomingDamesPageProps> = ({ onNavigate
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-4">
                 Mission
               </h2>
-              <p className="text-slate-700 text-base sm:text-lg leading-relaxed font-light">
-                Our mission is to provide a transformative and structured environment that supports women in overcoming exploitative circumstances and transitioning into safe and dignified career paths through faith-based discipleship, trauma-informed care, mentorship, vocational training, and access to entrepreneurial resources and tools for launching sustainable livelihoods.
-              </p>
+              <blockquote className="text-slate-700 text-base sm:text-lg leading-relaxed font-light italic border-l-4 border-pink-400 pl-4 py-1">
+                «{MISSION_STATEMENT}»
+              </blockquote>
             </div>
             <div className="mt-8 pt-4 border-t border-pink-100 text-xs text-pink-700 font-bold uppercase tracking-wider flex items-center gap-2">
               <Heart className="w-3.5 h-3.5 fill-pink-500 text-pink-500" />
-              <span>Faith-based • Trauma-Informed • Enterprise-Driven</span>
+              <span>Knowledge • Experiences • Resources • Families</span>
             </div>
           </div>
         </div>
